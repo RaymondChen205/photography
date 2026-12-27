@@ -34,13 +34,14 @@ body{overflow-x:clip} .nav{height:80px}.brand{line-height:1.1;transition:opacity
 @media(max-width:650px){.nav{height:64px}.navlinks{gap:8px}.hero h1{font-size:clamp(55px,13.2vw,88px)}.hero{padding-bottom:115px}.hero-bottom{gap:20px}.hero-credit{max-width:45%}.archive-band{grid-template-columns:1fr 1fr;gap:14px;padding-block:21px}.archive-band .band-copy{grid-column:1/-1}.metric strong{font-size:28px}.location-card:nth-child(even){margin-top:0}.location-grid{gap:34px}.location-card .image-wrap,.location-card:nth-child(2) .image-wrap,.location-card:nth-child(3) .image-wrap,.location-card:nth-child(4) .image-wrap{aspect-ratio:1.35}.card-meta{padding:15px 0}.card-meta .arrow{width:37px;height:37px;font-size:18px}.feature{min-height:480px;padding-bottom:78px}.feature-credit{left:var(--pad);right:var(--pad);text-align:left}.inner-page{padding-top:90px}.inner-hero{height:52vh}.inner-title{margin-top:50px}.album-grid{gap:30px}.album-head{padding-bottom:28px}.album-controls{margin-top:28px}.about{gap:28px}.footer{padding-block:25px}.viewer-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.title-line>span{transform:none}.reveal.pending{opacity:1;transform:none}.hero-image img{transform:none}.hero-image{will-change:auto}}
 
+.photo .image-wrap{aspect-ratio:auto}.photo .image-wrap img{height:auto;width:100%;object-fit:contain}
 </style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav"><a class="brand" href="#home" aria-label="Raymond Chen photography home">RAYMOND CHEN<small>PHOTOGRAPHY</small></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#collections">Locations</a><a href="#about">About</a></nav></header>
 <main id="app"></main>
-<footer class="footer"><span>© <span id="year"></span> Raymond Chen · Website portfolio</span><span>Demo images from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> · <a href="#home">Back to top ↑</a></span></footer>
+<footer class="footer"><span>© <span id="year"></span> Raymond Chen · Website portfolio</span><span>Stock previews from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> · <a href="#home">Back to top ↑</a></span></footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><div class="lightbox-top"><span id="photoCount"></span><button id="close" aria-label="Close viewer">×</button></div><button class="prev" id="prev" aria-label="Previous photo">‹</button><img id="largePhoto" alt=""><button class="next" id="next" aria-label="Next photo">›</button><div class="lightbox-caption" id="photoCaption"></div></div>
 <script>
 // EDIT YOUR PHOTOGRAPHY COLLECTIONS HERE.
@@ -59,13 +60,115 @@ const photos={
  nyc:stock('photo-1777010557816-d7c9ac1fad2e','Lower Manhattan','Val Vesa','7ASfBBM3cMg',1.6),
  sunset:stock('photo-1777107678155-54879269e983','New York at sunset','Val Vesa','_qKspjzqC3g',.78)
 };
-const locations=[
+const swissPhotos=[
+  {
+    "src": "photos/switzerland/between-the-alps/01-alpine-village.jpg",
+    "title": "Alpine village",
+    "ratio": 1.8513,
+    "stock": false
+  },
+  {
+    "src": "photos/switzerland/between-the-alps/02-lakeside-chalets.jpg",
+    "title": "Lakeside chalets",
+    "ratio": 1.8932,
+    "stock": false
+  },
+  {
+    "src": "photos/switzerland/between-the-alps/03-paddleboarders.jpg",
+    "title": "Paddleboarders",
+    "ratio": 1.8224,
+    "stock": false
+  },
+  {
+    "src": "photos/switzerland/between-the-alps/04-alpine-panorama.jpg",
+    "title": "Alpine panorama",
+    "ratio": 2.4025,
+    "stock": false
+  },
+  {
+    "src": "photos/switzerland/between-the-alps/05-paragliders.jpg",
+    "title": "Paragliders",
+    "ratio": 1.878,
+    "stock": false
+  }
+];
+let locations=[
+ {id:"switzerland",name:"Switzerland",region:"Europe · Alps",description:"Turquoise lakes, alpine villages and quiet moments beneath the mountains.",cover:swissPhotos[0],albums:[{id:"between-the-alps",name:"Between the Alps",description:"A photographic journey through Switzerland.",photos:swissPhotos}]},
  {id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]},
  {id:'iceland',name:'Iceland',region:'Europe · North Atlantic',description:'A landscape shaped by water, fire and time.',cover:photos.falls,albums:[{id:'waterfalls',name:'Waterfalls',description:'The movement of water.',photos:[photos.falls]},{id:'highlands',name:'Volcanic landscapes',description:'Textures of a wild landscape.',photos:[photos.highlands]}]},
  {id:'japan',name:'Japan',region:'Asia · East Pacific',description:'Between quiet details and the rhythm of city life.',cover:photos.tokyo,albums:[{id:'streets',name:'Tokyo streets',description:'Everyday moments in the city.',photos:[photos.tokyo]},{id:'night',name:'After dark',description:'The city in a different light.',photos:[photos.shibuya]}]},
  {id:'new-york',name:'New York',region:'United States · East Coast',description:'An ever-changing skyline and the energy of the city.',cover:photos.nyc,albums:[{id:'architecture',name:'Cityscapes',description:'The architecture of Manhattan.',photos:[photos.nyc]},{id:'golden-hour',name:'Golden hour',description:'The last light over the skyline.',photos:[photos.sunset]}]}
 ];
-// End of editable collection data.
+// Automatic galleries: photos/<location>/<album>/<image>.
+const fallbackLocations=locations.slice();
+const stockLocations=fallbackLocations.filter(l=>l.cover.stock);
+const titleCase=s=>s.replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+const sortName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+function buildLocations(entries){
+ const groups=new Map();
+ for(const e of entries){
+  if(e.type!=='blob'||typeof e.path!=='string')continue;
+  const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
+  if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
+  const [,loc,album,file]=m;
+  if(!groups.has(loc))groups.set(loc,new Map());
+  const albums=groups.get(loc);if(!albums.has(album))albums.set(album,[]);
+  const src=e.path.split('/').map(encodeURIComponent).join('/');
+  const known=fallbackLocations.flatMap(l=>l.albums.flatMap(a=>a.photos)).find(p=>p.src===src);
+  albums.get(album).push({src,title:known?.title||titleCase(file.replace(/\.[^.]+$/,'')),ratio:known?.ratio||1.5,stock:false,file});
+ }
+ const originals=[...groups].sort(([a],[b])=>a==='switzerland'?-1:b==='switzerland'?1:sortName(a,b)).map(([loc,albums])=>{
+  const meta=fallbackLocations.find(l=>l.id===encodeURIComponent(loc));
+  const list=[...albums].sort(([a],[b])=>sortName(a,b)).map(([name,images])=>{
+   const id=encodeURIComponent(name), prior=meta?.albums.find(a=>a.id===id);
+   images.sort((a,b)=>sortName(a.file,b.file));
+   return {id,name:prior?.name||titleCase(name),description:prior?.description||'A collection of photographs.',photos:images};
+  });
+  return {id:encodeURIComponent(loc),name:meta?.name||titleCase(loc),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
+ });
+ return [...originals,...stockLocations.filter(l=>!originals.some(o=>o.id===l.id))];
+}
+const cacheKey='raymond-photography-tree-v1';
+let pendingLocations=null;
+function applyLocations(next){
+ if(JSON.stringify(next)===JSON.stringify(locations))return;
+ if(lb.classList.contains('open')){pendingLocations=next;return;}
+ const y=scrollY;locations=next;
+ if(homeMode){
+  // Update only the archive and featured collection, leaving the opening hero intact.
+  const oldGrid=app.querySelector('.location-grid');
+  if(oldGrid){oldGrid.innerHTML=locations.map(card).join('');
+   const metrics=app.querySelectorAll('.metric strong');
+   if(metrics.length===2){metrics[0].textContent=String(locations.length).padStart(2,'0');metrics[1].textContent=String(locations.reduce((n,l)=>n+l.albums.length,0)).padStart(2,'0');}
+   const note=app.querySelector('#collections .stock-note');if(note)note.textContent=archiveNote();
+   const feature=app.querySelector('.feature');if(feature)feature.outerHTML=featureHTML();
+   watch();updateScroll();return;
+  }
+ }
+ route();window.scrollTo({top:y,behavior:'instant'});
+}
+async function syncGalleries(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(cacheKey)||'null');
+  if(saved&&Array.isArray(saved.entries))applyLocations(buildLocations(saved.entries));
+ }catch(e){}
+ try{
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),5000);
+  let res;try{res=await fetch('https://api.github.com/repos/RaymondChen205/photography/git/trees/main?recursive=1',{signal:controller.signal,cache:'no-cache',headers:{Accept:'application/vnd.github+json'}});}finally{clearTimeout(timeout);}
+  if(!res.ok)throw Error('Gallery directory unavailable: '+res.status);
+  const data=await res.json();if(!Array.isArray(data.tree)||data.truncated)throw Error('Incomplete gallery directory');
+  const entries=data.tree.filter(e=>e.type==='blob'&&e.path.startsWith('photos/')).map(e=>({type:e.type,path:e.path}));
+  applyLocations(buildLocations(entries));
+  try{localStorage.setItem(cacheKey,JSON.stringify({entries}));}catch(e){}
+ }catch(e){console.warn('Using saved or starter galleries:',e);}
+}
+function archiveNote(){return locations.some(l=>!l.cover.stock)?'Original photographs by Raymond Chen. Destinations marked Stock preview contain placeholder images.':'Portfolio in development. Current photographs are stock previews.';}
+function featureHTML(){
+ const l=locations.find(l=>l.id==='switzerland'&&!l.cover.stock)||locations.find(l=>!l.cover.stock)||locations.find(l=>l.id==='iceland')||locations[0];
+ const a=l.albums[0];const title=a.name.split(' ');const first=title.length>1?title.shift():'';const rest=title.join(' ');
+ return `<section class="feature">${img(a.photos[0],2200)}<div class="feature-content reveal"><span class="eyebrow">Featured collection / ${esc(l.name)}</span><h2>${first?esc(first)+'<br>':''}<em>${esc(rest)}.</em></h2><p>${esc(l.description)}</p><a class="editorial-link" href="#location/${l.id}/${a.id}">Explore the collection <span>↗</span></a></div><span class="feature-credit">${a.photos[0].stock?credits(a.photos[0]):'Photograph by Raymond Chen'}</span></section>`;
+}
+// End of gallery data.
 const app=document.querySelector('#app'),nav=document.querySelector('#nav'),menu=document.querySelector('#menu'),navlinks=document.querySelector('#navlinks'),lb=document.querySelector('#lightbox');
 let observer,activePhotos=[],activeIndex=0,lastFocus=null,homeMode=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,8 +177,8 @@ function imageUrl(p,w=1400){return p.src.startsWith('https://images.unsplash.com
 function img(p,w=1400,eager=false){return `<img src="${esc(imageUrl(p,w))}" alt="${esc(p.title)}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`}
 function credits(p){return p.stock?`Stock preview · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)} / Unsplash</a>`:''}
 function count(l){return l.albums.reduce((n,a)=>n+a.photos.length,0)}
-function card(l,i){return `<a class="location-card reveal" href="#location/${l.id}"><div class="image-wrap">${img(l.cover)}<span class="index-number">${String(i+1).padStart(2,'0')}</span><span class="image-overlay"><span>Explore destination</span><span>↗</span></span></div><div class="card-meta"><div><h3>${esc(l.name)}</h3><p>${esc(l.region)} · ${l.albums.length} albums</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>`}
-function renderHome(){homeMode=true;nav.classList.remove('inner');app.innerHTML=`<section class="hero" id="home"><div class="hero-image">${img(photos.kauai,2400,true)}</div><div class="hero-content"><span class="eyebrow">A photographic journal</span><h1><span class="title-line"><span>Somewhere</span></span><span class="title-line"><span><em>else.</em></span></span></h1><p>Landscapes, city lights and the places in between. A collection of moments, organized by where they belong.</p></div><div class="hero-side" aria-hidden="true"><span>From the archive</span><b>Hawaiʻi</b><span>Pacific Ocean / 01</span></div><div class="hero-bottom"><a class="scroll-link" href="#collections"><span>↓</span> Explore collections</a><span class="hero-credit">Nā Pali Coast · ${credits(photos.kauai)}</span></div></section><div class="archive-band"><div class="band-copy"><span>01 /</span> A collection of places</div><div class="metric"><strong>${String(locations.length).padStart(2,'0')}</strong><small>Destinations</small></div><div class="metric"><strong>${String(locations.reduce((n,l)=>n+l.albums.length,0)).padStart(2,'0')}</strong><small>Albums</small></div></div><section class="section" id="collections"><div class="section-head reveal"><div><span class="eyebrow">The archive / 01</span><h2>Explore by place.</h2></div><p class="section-desc">Choose a destination to discover its albums. Every place has a story of its own.</p></div><div class="location-grid">${locations.map(card).join('')}</div><p class="stock-note">Portfolio in development. All current photographs are stock previews, not original work by Raymond Chen.</p></section><section class="feature">${img(photos.falls,2200)}<div class="feature-content reveal"><span class="eyebrow">Featured collection / Iceland</span><h2>Where water<br><em>meets stone.</em></h2><p>A study of movement, texture and the quiet scale of the natural world.</p><a class="editorial-link" href="#location/iceland/waterfalls">Explore the collection <span>↗</span></a></div><span class="feature-credit">${credits(photos.falls)}</span></section><section class="about" id="about"><div class="reveal"><span class="eyebrow">Behind the lens / 02</span><h2>Raymond<br>Chen.</h2><span class="about-line"></span></div><div class="reveal"><p>A photography portfolio for travel, landscapes, aerial perspectives and the night sky.</p><p>This archive will grow as new places are explored and new photographs are added.</p></div></section>`;}
+function card(l,i){return `<a class="location-card reveal" href="#location/${l.id}"><div class="image-wrap">${img(l.cover)}<span class="index-number">${String(i+1).padStart(2,'0')}</span><span class="image-overlay"><span>Explore destination</span><span>↗</span></span></div><div class="card-meta"><div><h3>${esc(l.name)}</h3><p>${esc(l.region)} · ${l.albums.length} ${l.albums.length===1?"album":"albums"}${l.cover.stock?" · Stock preview":""}</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>`}
+function renderHome(){homeMode=true;nav.classList.remove('inner');app.innerHTML=`<section class="hero" id="home"><div class="hero-image">${img(photos.kauai,2400,true)}</div><div class="hero-content"><span class="eyebrow">A photographic journal</span><h1><span class="title-line"><span>Somewhere</span></span><span class="title-line"><span><em>else.</em></span></span></h1><p>Landscapes, city lights and the places in between. A collection of moments, organized by where they belong.</p></div><div class="hero-side" aria-hidden="true"><span>From the archive</span><b>Hawaiʻi</b><span>Pacific Ocean / 01</span></div><div class="hero-bottom"><a class="scroll-link" href="#collections"><span>↓</span> Explore collections</a><span class="hero-credit">Nā Pali Coast · ${credits(photos.kauai)}</span></div></section><div class="archive-band"><div class="band-copy"><span>01 /</span> A collection of places</div><div class="metric"><strong>${String(locations.length).padStart(2,'0')}</strong><small>Destinations</small></div><div class="metric"><strong>${String(locations.reduce((n,l)=>n+l.albums.length,0)).padStart(2,'0')}</strong><small>Albums</small></div></div><section class="section" id="collections"><div class="section-head reveal"><div><span class="eyebrow">The archive / 01</span><h2>Explore by place.</h2></div><p class="section-desc">Choose a destination to discover its albums. Every place has a story of its own.</p></div><div class="location-grid">${locations.map(card).join('')}</div><p class="stock-note">${archiveNote()}</p></section>${featureHTML()}<section class="about" id="about"><div class="reveal"><span class="eyebrow">Behind the lens / 02</span><h2>Raymond<br>Chen.</h2><span class="about-line"></span></div><div class="reveal"><p>A photography portfolio for travel, landscapes, aerial perspectives and the night sky.</p><p>This archive will grow as new places are explored and new photographs are added.</p></div></section>`;}
 function renderLocation(l){homeMode=false;nav.classList.add('inner');app.innerHTML=`<article class="inner-page"><div class="crumb"><a href="#collections">← All locations</a><span>/</span><span>${esc(l.name)}</span></div><div class="inner-hero">${img(l.cover,2200,true)}<div><span class="eyebrow">${esc(l.region)}</span><h1>${esc(l.name)}</h1><p>${esc(l.description)}</p></div></div><p class="stock-note">${credits(l.cover)}</p><h2 class="inner-title reveal">Albums <span style="color:var(--muted);font-size:.45em;letter-spacing:0">/ ${String(l.albums.length).padStart(2,'0')}</span></h2><div class="album-grid">${l.albums.map(a=>`<a class="album-card reveal" href="#location/${l.id}/${a.id}"><div class="image-wrap">${img(a.photos[0])}<span class="image-overlay"><span>View album</span><span>↗</span></span></div><div class="card-meta"><div><h3>${esc(a.name)}</h3><p>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'}</p></div><span class="arrow">↗</span></div></a>`).join('')}</div><a class="next-link" href="#collections">← Back to all locations</a></article>`;}
 function renderAlbum(l,a){homeMode=false;nav.classList.add('inner');activePhotos=a.photos;app.innerHTML=`<article class="inner-page"><div class="crumb"><a href="#collections">Locations</a><span>/</span><a href="#location/${l.id}">${esc(l.name)}</a><span>/</span><span>${esc(a.name)}</span></div><div class="album-head"><div><span class="eyebrow">${esc(l.name)} / Collection</span><h1 class="album-title">${esc(a.name)}</h1></div><p>${esc(a.description)}<br>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'} · Click any image to enlarge</p></div><div class="photo-grid">${a.photos.map((p,i)=>`<button class="photo reveal" data-photo="${i}" aria-label="View ${esc(p.title)}" style="--ratio:${Number(p.ratio)||1.5}"><div class="image-wrap">${img(p,1500)}</div><div class="photo-label"><strong>${esc(p.title)}</strong><span>↗</span></div></button>`).join('')}</div>${a.photos.some(p=>p.stock)?'<p class="stock-note">Stock previews. Click a photograph to see its credit and source.</p>':''}<div class="album-controls"><a class="next-link" href="#location/${l.id}">← Back to ${esc(l.name)}</a>${l.albums.length>1?`<a class="next-link" href="#location/${l.id}/${l.albums[(l.albums.indexOf(a)+1)%l.albums.length].id}">Next album: ${esc(l.albums[(l.albums.indexOf(a)+1)%l.albums.length].name)} ↗</a>`:``}</div></article>`;app.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>openPhoto(Number(b.dataset.photo))));}
 function watch(){observer?.disconnect();if(reduced||!('IntersectionObserver'in window))return;observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px 0px 0px'});app.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--delay',((i%3)*65)+'ms');if(el.getBoundingClientRect().top>innerHeight*.85 && !el.classList.contains('visible'))el.classList.add('pending');observer.observe(el)});}
@@ -85,7 +188,7 @@ function updateScroll(){updateNav();let y=scrollY,max=document.documentElement.s
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateScroll();ticking=false})}},{passive:true});addEventListener('resize',updateScroll);
 function showPhoto(){let p=activePhotos[activeIndex];if(!p)return;let im=document.querySelector('#largePhoto');im.classList.remove('photo-enter');void im.offsetWidth;im.src=imageUrl(p,2400);im.alt=p.title;im.classList.add('photo-enter');if(activePhotos.length>1){let preload=new Image();preload.src=imageUrl(activePhotos[(activeIndex+1)%activePhotos.length],2400);}document.querySelector('#photoCount').textContent=`${activeIndex+1} / ${activePhotos.length}`;document.querySelector('#photoCaption').innerHTML=`<strong>${esc(p.title)}</strong><br>${credits(p)}<div class="viewer-hint">${activePhotos.length>1?'← → Navigate &nbsp; · &nbsp;':''} Esc to close</div>`;document.querySelector('#prev').hidden=activePhotos.length<2;document.querySelector('#next').hidden=activePhotos.length<2;}
 function openPhoto(i){lastFocus=document.activeElement;activeIndex=i;showPhoto();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.querySelector('#close').focus()}
-function closePhoto(restore=true){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(restore)lastFocus?.focus()}
+function closePhoto(restore=true){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(restore)lastFocus?.focus();if(restore&&pendingLocations){const next=pendingLocations;pendingLocations=null;applyLocations(next);}}
 function step(d){activeIndex=(activeIndex+d+activePhotos.length)%activePhotos.length;showPhoto()}
 document.querySelector('#close').onclick=()=>closePhoto();document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);lb.addEventListener('click',e=>{if(e.target===lb)closePhoto()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Tab'){const items=[...lb.querySelectorAll('button:not([hidden]),a')];if(!items.length)return;let first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
@@ -93,7 +196,7 @@ let touchStart=null;lb.addEventListener('touchstart',e=>{touchStart=e.changedTou
 menu.onclick=()=>{let open=navlinks.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
 // Leave the layout intact when a remote placeholder cannot be loaded.
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.classList.add('image-error')},true);
-document.querySelector('#year').textContent=new Date().getFullYear();addEventListener('hashchange',route);route();
+document.querySelector('#year').textContent=new Date().getFullYear();addEventListener('hashchange',()=>{if(pendingLocations){locations=pendingLocations;pendingLocations=null;homeMode=false;}route();});route();syncGalleries();
 </script>
 </body>
 </html>
