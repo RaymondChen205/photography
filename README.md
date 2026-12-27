@@ -1,2 +1,2 @@
-# raymondchen
+# photography
 Photography Portfolio
