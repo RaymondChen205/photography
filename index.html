@@ -112,6 +112,15 @@ img[data-focus="bottom"]{object-position:50% 100% !important;transform-origin:50
 .chapter-page[data-location="france"][data-album="reims"] .editorial-grid .photo:nth-child(3){grid-column:auto}
 @media(max-width:650px){.chapter-page[data-location="france"][data-album="reims"] .editorial-grid .photo:first-child{max-width:100%}.chapter-page[data-location="france"][data-album="reims"] .editorial-grid .photo:nth-child(3){grid-column:1}}
 
+
+/* Eiffel Tower: center the wide crops on the monument, not the river. */
+img[data-focus="tower"]{object-position:50% 26% !important;transform-origin:50% 38%}
+.chapter-image:has(img[data-focus="tower"]){transform:none!important}
+.chapter-image img[data-focus="tower"]{animation:topHeroFade 1.6s var(--ease) both;transform:none}
+.album-card .image-wrap img[data-focus="tower"]{animation:none!important;transform:none!important}
+.chapter-page[data-location="france"][data-album="paris"] .editorial-grid .image-wrap img[data-focus="tower"]{object-fit:contain;object-position:center!important;animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){.chapter-image img[data-focus="tower"]{animation:none}}
+
 </style>
 </head>
 <body>
@@ -212,7 +221,7 @@ const parisPhotos=[
   {
     "src": "photos/france/paris/03-eiffel-tower.jpg",
     "title": "Above the city",
-    "focus": "bottom",
+    "focus": "tower",
     "ratio": 0.7497,
     "stock": false,
     "place": "Eiffel Tower · Paris, France",
@@ -405,7 +414,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touchScreen=matchMedia('(pointer:coarse)');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function imageUrl(p,w=1400){if(p.src==='photos/france/paris/03-eiffel-tower.jpg'&&eiffelUseBackup)return eiffelBackup;return p.src.startsWith('https://images.unsplash.com/')?p.src+'?auto=format&fit=max&w='+w+'&q=90':p.src}
-function img(p,w=1400,eager=false){return `<img src="${esc(imageUrl(p,w))}" alt="${esc(p.title)}" ${['top','bottom'].includes(p.focus)?`data-focus="${p.focus}"`:''} ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`}
+function img(p,w=1400,eager=false){return `<img src="${esc(imageUrl(p,w))}" alt="${esc(p.title)}" ${['top','bottom','tower'].includes(p.focus)?`data-focus="${p.focus}"`:''} ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`}
 function credits(p){return p.stock?`Stock preview · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)} / Unsplash</a>`:''}
 function count(l){return l.albums.reduce((n,a)=>n+a.photos.length,0)}
 function card(l,i){return `<a class="location-card reveal" href="#location/${l.id}"><div class="image-wrap">${img(l.cover)}<span class="index-number">${String(i+1).padStart(2,'0')}</span><span class="image-overlay"><span>Explore destination</span><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></span></div><div class="card-meta"><div><h3>${esc(l.name)}</h3><p>${esc(l.region)} · ${l.albums.length} ${l.albums.length===1?"album":"albums"}${l.cover.stock?" · Stock preview":""}</p></div><span class="arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></a>`}
