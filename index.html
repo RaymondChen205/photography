@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="portfolio-version" content="2.0"><meta name="theme-color" content="#10110f"><meta name="description" content="Raymond Chen — a photography portfolio, organized by place.">
+<meta name="portfolio-version" content="6.0"><meta name="theme-color" content="#10110f"><meta name="description" content="Raymond Chen — a photography portfolio, organized by place.">
 <title>Raymond Chen — Photography</title>
 <style>
 :root{--bg:#10110f;--paper:#eae8e0;--muted:#a5a69e;--line:#ffffff23;--accent:#d9c7a3;--pad:clamp(22px,6vw,100px)}
@@ -199,7 +199,8 @@ function buildLocations(entries){
  const groups=new Map();
  for(const e of entries){
   if(e.type!=='blob'||typeof e.path!=='string')continue;
-  if(e.path==='photos/germany/between-castles-and-cathedrals/01-neuschwanstein-castle.jpg'||e.path==='photos/germany/between-castles-and-cathedrals/02-alpsee-overlook.jpg')continue;
+  // Germany is curated explicitly; never append duplicates or legacy filenames.
+  if(/^photos\/germany\//i.test(e.path))continue;
   const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
   if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
   const [,loc,album,file]=m;
@@ -213,17 +214,25 @@ function buildLocations(entries){
   const meta=fallbackLocations.find(l=>l.id===encodeURIComponent(loc));
   const list=[...albums].sort(([a],[b])=>sortName(a,b)).map(([name,images])=>{
    const id=encodeURIComponent(name), prior=meta?.albums.find(a=>a.id===id);
-   images.sort((a,b)=>{
-    if(loc==='germany'&&prior){const rank=p=>{const i=prior.photos.findIndex(q=>q.src===p.src);return i<0?Infinity:i;};const ar=rank(a),br=rank(b);if(ar!==br)return ar-br;}
-    return sortName(a.file,b.file);
-   });
+   images.sort((a,b)=>sortName(a.file,b.file));
    return {id,name:prior?.name||titleCase(name),description:prior?.description||'A collection of photographs.',photos:images};
   });
   return {id:encodeURIComponent(loc),name:meta?.name||titleCase(loc),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
  });
  // Preserve explicitly configured collections if a cached or incomplete tree omits them.
  const merged=[...originals];
+ // Match the actual case/extension reported by GitHub, but retain the exact
+ // three curated slots, titles, locations, captions and cover.
+ const germany=fallbackLocations.find(l=>l.id==='germany');
+ const curated=germanyPhotos.map(p=>{
+  const stem=p.src.replace(/\.[^.]+$/,'').toLowerCase();
+  const matches=entries.filter(e=>e.type==='blob'&&typeof e.path==='string'&&/\.jpe?g$/i.test(e.path)&&e.path.replace(/\.[^.]+$/,'').toLowerCase()===stem&&!(typeof e.size==='number'&&e.size<100));
+  const match=matches.find(e=>e.path===p.src)||matches[0];
+  return {...p,src:match?match.path.split('/').map(encodeURIComponent).join('/'):p.src};
+ });
+ merged.push({...germany,cover:curated[0],albums:[{...germany.albums[0],photos:curated}]});
  for(const l of fallbackLocations){
+  if(l.id==='germany')continue;
   const found=merged.find(o=>o.id===l.id);
   if(!found){merged.push(l);continue;}
   if(l.cover.stock)continue;
@@ -239,7 +248,7 @@ function buildLocations(entries){
  const order=['switzerland','germany'];
  return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?3:2;return rank(a)-rank(b);});
 }
-const cacheKey='raymond-photography-tree-v4';
+const cacheKey='raymond-photography-tree-v5';
 let pendingLocations=null;
 function applyLocations(next){
  if(JSON.stringify(next)===JSON.stringify(locations))return;
@@ -268,7 +277,7 @@ async function syncGalleries(){
   let res;try{res=await fetch('https://api.github.com/repos/RaymondChen205/photography/git/trees/main?recursive=1',{signal:controller.signal,cache:'no-cache',headers:{Accept:'application/vnd.github+json'}});}finally{clearTimeout(timeout);}
   if(!res.ok)throw Error('Gallery directory unavailable: '+res.status);
   const data=await res.json();if(!Array.isArray(data.tree)||data.truncated)throw Error('Incomplete gallery directory');
-  const entries=data.tree.filter(e=>e.type==='blob'&&e.path.startsWith('photos/')).map(e=>({type:e.type,path:e.path}));
+  const entries=data.tree.filter(e=>e.type==='blob'&&e.path.startsWith('photos/')).map(e=>({type:e.type,path:e.path,size:e.size}));
   applyLocations(buildLocations(entries));
   try{localStorage.setItem(cacheKey,JSON.stringify({entries}));}catch(e){}
  }catch(e){console.warn('Using saved or starter galleries:',e);}
@@ -306,7 +315,7 @@ function route(){closePhoto(false);let path=location.hash.slice(1)||'home',parts
 function updateNav(){let current=homeMode?(document.getElementById('about')?.getBoundingClientRect().top<innerHeight*.45?'#about':document.getElementById('collections')?.getBoundingClientRect().top<innerHeight*.5?'#collections':'#home'):'#collections';navlinks.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')===current)));}
 function updateScroll(){updateNav();let y=scrollY,max=document.documentElement.scrollHeight-innerHeight;document.querySelector('#progress').style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';nav.classList.toggle('scrolled',y>30);let hero=document.querySelector('.hero-image');if(hero&&!reduced&&!touchScreen.matches)hero.style.setProperty('--parallax',Math.min(y*.24,innerHeight*.27)+'px');let ch=app.querySelector('.chapter-image');if(ch&&!reduced&&!touchScreen.matches)ch.style.setProperty('--chapter-shift',Math.min(y*.17,innerHeight*.18)+'px')}
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateScroll();ticking=false})}},{passive:true});addEventListener('resize',updateScroll);
-function showPhoto(){let p=activePhotos[activeIndex];if(!p)return;let im=document.querySelector('#largePhoto');im.classList.remove('photo-enter');if(!touchScreen.matches&&!reduced)void im.offsetWidth;im.src=imageUrl(p,3200);im.alt=p.title;if(!touchScreen.matches&&!reduced)im.classList.add('photo-enter');if(activePhotos.length>1){let preload=new Image();preload.src=imageUrl(activePhotos[(activeIndex+1)%activePhotos.length],3200);}document.querySelector('#photoCount').textContent=`${activeIndex+1} / ${activePhotos.length}`;document.querySelector('#photoCaption').innerHTML=`${p.place?`<span class="viewer-place">${esc(p.place)}</span>`:""}<strong>${esc(p.title)}</strong>${p.caption?`<span class="viewer-description">${esc(p.caption)}</span>`:""}<br>${credits(p)}<div class="viewer-hint">${activePhotos.length>1?'<svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16 M14 6l6 6-6 6"/></svg> Navigate &nbsp; · &nbsp;':''} Esc to close</div>`;document.querySelector('#prev').hidden=activePhotos.length<2;document.querySelector('#next').hidden=activePhotos.length<2;}
+function showPhoto(){let p=activePhotos[activeIndex];if(!p)return;let im=document.querySelector('#largePhoto');im.classList.remove('photo-enter');if(!touchScreen.matches&&!reduced)void im.offsetWidth;delete im.dataset.retryKey;delete im.dataset.tried;im.classList.remove('image-error');im.src=imageUrl(p,3200);im.alt=p.title;if(!touchScreen.matches&&!reduced)im.classList.add('photo-enter');if(activePhotos.length>1){let preload=new Image();preload.src=imageUrl(activePhotos[(activeIndex+1)%activePhotos.length],3200);}document.querySelector('#photoCount').textContent=`${activeIndex+1} / ${activePhotos.length}`;document.querySelector('#photoCaption').innerHTML=`${p.place?`<span class="viewer-place">${esc(p.place)}</span>`:""}<strong>${esc(p.title)}</strong>${p.caption?`<span class="viewer-description">${esc(p.caption)}</span>`:""}<br>${credits(p)}<div class="viewer-hint">${activePhotos.length>1?'<svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16 M14 6l6 6-6 6"/></svg> Navigate &nbsp; · &nbsp;':''} Esc to close</div>`;document.querySelector('#prev').hidden=activePhotos.length<2;document.querySelector('#next').hidden=activePhotos.length<2;}
 function openPhoto(i){lastFocus=document.activeElement;activeIndex=i;showPhoto();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.classList.add('viewer-open');document.body.style.overflow='hidden';document.querySelector('#close').focus({preventScroll:true})}
 function closePhoto(restore=true){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.documentElement.classList.remove('viewer-open');document.body.style.overflow='';if(restore)lastFocus?.focus({preventScroll:true});if(restore&&pendingLocations){const next=pendingLocations;pendingLocations=null;applyLocations(next);}}
 function step(d){activeIndex=(activeIndex+d+activePhotos.length)%activePhotos.length;showPhoto()}
@@ -320,7 +329,21 @@ viewerImage.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.chan
 
 menu.onclick=()=>{let open=navlinks.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
 // Leave the layout intact when a remote placeholder cannot be loaded.
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.classList.add('image-error')},true);
+document.addEventListener('error',e=>{
+ const im=e.target;if(im.tagName!=='IMG')return;
+ const path=im.getAttribute('src')||'';
+ const m=path.match(/^(photos\/germany\/between-castles-and-cathedrals\/)(IMG_(?:1590|1581))\.jpe?g(?:\?.*)?$/i);
+ if(m){
+  const candidates=[...new Set(['JPG','jpg','JPEG','jpeg'].flatMap(ext=>[m[1]+m[2].toUpperCase()+'.'+ext,m[1]+m[2].toLowerCase()+'.'+ext]))];
+  const key=m[2].toUpperCase();
+  if(im.dataset.retryKey!==key){im.dataset.retryKey=key;im.dataset.tried='[]';}
+  const tried=JSON.parse(im.dataset.tried);if(!tried.includes(path))tried.push(path);
+  const next=candidates.find(url=>!tried.includes(url));
+  if(next){im.dataset.tried=JSON.stringify(tried);im.src=next;return;}
+ }
+ im.classList.add('image-error');
+},true);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.remove('image-error')},true);
 
 document.querySelector('#year').textContent=new Date().getFullYear();addEventListener('hashchange',()=>{if(pendingLocations){locations=pendingLocations;pendingLocations=null;homeMode=false;}route();});route();syncGalleries();
 </script>
