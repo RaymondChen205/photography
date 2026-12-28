@@ -36,12 +36,12 @@ body{overflow-x:clip} .nav{height:80px}.brand{line-height:1.1;transition:opacity
 
 .photo .image-wrap{aspect-ratio:auto}.photo .image-wrap img{height:auto;width:100%;object-fit:contain}
 
-/* Edition 05.1 — refined captions and photo-only audio */
-.nav-tools{display:flex;align-items:center;gap:24px}.sound-toggle{display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid #ffffff40;border-radius:30px;padding:9px 13px;color:var(--paper);font-size:9px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;transition:background .3s,border .3s}.sound-toggle:hover,.sound-toggle[aria-pressed=true]{border-color:var(--accent);background:#d9c7a316}.sound-wave{height:12px;display:flex;align-items:center;gap:2px}.sound-wave i{display:block;width:2px;height:5px;background:var(--accent);border-radius:2px}.sound-wave i:nth-child(2){height:10px}.sound-wave i:nth-child(3){height:7px}.sound-toggle[aria-pressed=true] i{background:var(--accent)}
+/* Refined captions */
+.nav-tools{display:flex;align-items:center;gap:24px}
 .chapter-page{min-height:100vh;animation:none}.chapter-hero{height:100svh;min-height:510px;isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(112px,17vh,190px);background:#29312b}.chapter-image{position:absolute;inset:0;z-index:-3;overflow:hidden;transform:translateY(var(--chapter-shift,0px));will-change:transform}.chapter-image img{object-position:center;animation:chapterZoom 2.2s var(--ease) both}.chapter-hero:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#10110ff0 0%,#10110f75 28%,#10110f08 68%,#10110f55 100%),linear-gradient(90deg,#10110f24,transparent 70%)}.chapter-content{position:relative;max-width:100%;width:100%}.chapter-kicker,.chapter-description,.chapter-bottom,.chapter-back{animation:arrive 1s var(--ease) both}.chapter-kicker{animation-delay:.15s}.chapter-heading{font:400 clamp(62px,10.4vw,165px)/.98 Georgia,serif;letter-spacing:-.07em;margin:20px 0 22px;overflow:hidden;padding-bottom:.12em;overflow-wrap:anywhere}.chapter-heading span{display:block;animation:titleRise 1.45s .12s var(--ease) both}.chapter-description{font-size:clamp(14px,1.3vw,18px);color:#e9e7de;line-height:1.7;max-width:540px;animation-delay:.55s}.chapter-back{position:absolute;top:105px;left:var(--pad);font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff55;z-index:2}.chapter-back:hover{color:var(--accent)}.chapter-bottom{position:absolute;bottom:32px;left:var(--pad);right:var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;animation-delay:.8s}.chapter-bottom .scroll-link{font-size:10px;letter-spacing:.18em;text-transform:uppercase}.chapter-credit{text-align:right;font-size:10px;color:#e7e5db;line-height:1.6;max-width:50%}.chapter-credit b{display:block;color:var(--accent);font-weight:400;text-transform:uppercase;letter-spacing:.13em}.chapter-credit a{text-decoration:underline}.nav.chapter-nav:not(.scrolled){background:transparent;backdrop-filter:none;border-color:transparent}@keyframes chapterZoom{from{transform:scale(1.105);filter:brightness(.7)}to{transform:scale(1);filter:brightness(1)}}
 .chapter-band{padding:25px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}.chapter-band strong{font:400 27px Georgia,serif;color:var(--paper);letter-spacing:-.02em;margin-right:10px}.chapter-body{padding:clamp(70px,10vw,145px) var(--pad)}.chapter-intro{display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end;margin-bottom:clamp(45px,7vw,95px)}.chapter-intro h2{font:400 clamp(48px,7.2vw,104px)/.98 Georgia,serif;letter-spacing:-.055em;margin-top:17px}.chapter-intro p{color:var(--muted);font-size:14px;line-height:1.8;max-width:330px}.chapter-intro .eyebrow{color:var(--accent)}
 .photo-grid.editorial-grid{columns:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,5vw,76px) clamp(18px,3vw,48px);align-items:start}.editorial-grid .photo{grid-column:span 6;display:block;background:transparent;border-radius:0;margin:0;overflow:visible;min-width:0}.editorial-grid .photo:nth-child(5n+1){grid-column:1/-1}.editorial-grid .photo:nth-child(5n+4){grid-column:span 7}.editorial-grid .photo:nth-child(5n+5){grid-column:span 5;margin-top:clamp(0px,5vw,80px)}.editorial-grid .photo:last-child:nth-child(5n+2),.editorial-grid .photo:last-child:nth-child(5n+4){grid-column:3/11}.editorial-grid .image-wrap{border-radius:0;aspect-ratio:auto}.editorial-grid .image-wrap:after{background:none}.editorial-grid .image-wrap img{width:100%;height:auto;object-fit:contain}.editorial-grid .photo-label{padding:18px 0 20px;background:transparent;border-bottom:1px solid var(--line);align-items:flex-start;gap:12px}.photo-copy{display:grid;gap:9px}.photo-copy small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}.photo-copy strong{font:400 clamp(23px,3vw,43px)/1.05 Georgia,serif;letter-spacing:-.035em}.photo-copy em{font:italic 400 15px/1.65 Georgia,'Times New Roman',serif;color:var(--muted);max-width:540px}.editorial-grid .photo-label .photo-arrow{border:1px solid var(--line);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0;color:var(--accent);font-size:16px;transition:background .3s,color .3s,transform .3s}.editorial-grid .photo:hover .photo-arrow{background:var(--accent);color:var(--bg);transform:rotate(8deg)}.editorial-grid .photo.reveal.pending{transform:translateY(60px)}.editorial-grid .photo.reveal.visible .image-wrap img{animation:photoSettle 1.5s var(--ease) both}.editorial-grid .photo.reveal.visible:hover .image-wrap img{animation:none}.viewer-place{display:block;color:var(--accent);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}.viewer-description{display:block;color:var(--muted);margin-top:5px;font:italic 400 15px/1.65 Georgia,'Times New Roman',serif}.chapter-end{margin-top:clamp(70px,10vw,140px);padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:25px}.chapter-end a{margin:0}.chapter-end .chapter-next{font:400 clamp(25px,4vw,48px) Georgia,serif;letter-spacing:-.04em}.chapter-end .chapter-next:hover{color:var(--accent)}
-@media(max-width:650px){.nav-tools{gap:12px}.sound-toggle{padding:8px 10px;font-size:8px}.chapter-hero{min-height:480px;padding-bottom:120px}.chapter-heading{font-size:clamp(48px,12vw,85px)}.chapter-back{top:81px}.chapter-bottom{bottom:24px}.chapter-band{font-size:9px;gap:10px}.chapter-band strong{font-size:23px}.chapter-intro{grid-template-columns:1fr;gap:20px}.photo-grid.editorial-grid{display:block}.editorial-grid .photo,.editorial-grid .photo:nth-child(n){margin:0 0 38px}.chapter-end{align-items:flex-start;flex-direction:column}.chapter-credit{max-width:46%}.photo-copy em{font-size:14px}}
+@media(max-width:650px){.nav-tools{gap:12px}.chapter-hero{min-height:480px;padding-bottom:120px}.chapter-heading{font-size:clamp(48px,12vw,85px)}.chapter-back{top:81px}.chapter-bottom{bottom:24px}.chapter-band{font-size:9px;gap:10px}.chapter-band strong{font-size:23px}.chapter-intro{grid-template-columns:1fr;gap:20px}.photo-grid.editorial-grid{display:block}.editorial-grid .photo,.editorial-grid .photo:nth-child(n){margin:0 0 38px}.chapter-end{align-items:flex-start;flex-direction:column}.chapter-credit{max-width:46%}.photo-copy em{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.chapter-image{transform:none!important;will-change:auto}.chapter-heading span{transform:none}.editorial-grid .photo.reveal.pending{transform:none;opacity:1}}
 
 
@@ -93,7 +93,7 @@ html.viewer-open,html.viewer-open body{overflow:hidden;overscroll-behavior:none}
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
-<header class="nav" id="nav"><a class="brand" href="#home" aria-label="Raymond Chen photography home">RAYMOND CHEN<small>PHOTOGRAPHY</small></a><div class="nav-tools"><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#collections">Locations</a><a href="#about">About</a></nav><button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Enable photo-opening sounds"><span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundLabel">Sound off</span></button><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button></div></header>
+<header class="nav" id="nav"><a class="brand" href="#home" aria-label="Raymond Chen photography home">RAYMOND CHEN<small>PHOTOGRAPHY</small></a><div class="nav-tools"><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#collections">Locations</a><a href="#about">About</a></nav><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button></div></header>
 <main id="app"></main>
 <footer class="footer"><span>© <span id="year"></span> Raymond Chen · Website portfolio</span><span>Stock previews from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> · <a href="#home">Back to top <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4 M6 10l6-6 6 6"/></svg></a></span></footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><div class="lightbox-top"><span id="photoCount"></span><button type="button" id="close" aria-label="Close viewer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button class="prev" id="prev" aria-label="Previous photo"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><img id="largePhoto" alt=""><button class="next" id="next" aria-label="Next photo"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button><div class="lightbox-caption" id="photoCaption"></div></div>
@@ -156,8 +156,35 @@ const swissPhotos=[
     "caption": "Bright wings drift across the Alpine sky."
   }
 ];
+const germanyPhotos=[
+  {
+    "src": "photos/germany/between-castles-and-cathedrals/01-neuschwanstein-castle.jpg",
+    "title": "A kingdom above the trees",
+    "ratio": 1.3333333333333333,
+    "stock": false,
+    "place": "Neuschwanstein Castle · Schwangau, Germany",
+    "caption": "Pale towers rise above the forests of Bavaria."
+  },
+  {
+    "src": "photos/germany/between-castles-and-cathedrals/02-alpsee-overlook.jpg",
+    "title": "Where the Alps begin",
+    "ratio": 1.3333333333333333,
+    "stock": false,
+    "place": "Schwangau, Germany",
+    "caption": "Hohenschwangau Castle overlooks the turquoise waters of the Alpsee."
+  },
+  {
+    "src": "photos/germany/between-castles-and-cathedrals/03-marienplatz.jpg",
+    "title": "Echoes of another century",
+    "ratio": 0.7497062279670975,
+    "stock": false,
+    "place": "Marienplatz · Munich, Germany",
+    "caption": "The Gothic Revival towers of the New Town Hall reach into a clear summer sky."
+  }
+];
 let locations=[
  {id:"switzerland",name:"Switzerland",region:"Europe · Alps",description:"Turquoise lakes, alpine villages and quiet moments beneath the mountains.",cover:swissPhotos[0],albums:[{id:"between-the-alps",name:"Between the Alps",description:"A photographic journey through Switzerland.",photos:swissPhotos}]},
+ {id:"germany",name:"Germany",region:"Europe · Bavaria",description:"Fairytale castles, forested mountains and the enduring architecture of Bavaria.",cover:germanyPhotos[0],albums:[{id:"between-castles-and-cathedrals",name:"Between Castles and Cities",description:"From the foothills of the Alps to the historic heart of Munich.",photos:germanyPhotos}]},
  {id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]},
  {id:'iceland',name:'Iceland',region:'Europe · North Atlantic',description:'A landscape shaped by water, fire and time.',cover:photos.falls,albums:[{id:'waterfalls',name:'Waterfalls',description:'The movement of water.',photos:[photos.falls]},{id:'highlands',name:'Volcanic landscapes',description:'Textures of a wild landscape.',photos:[photos.highlands]}]},
  {id:'japan',name:'Japan',region:'Asia · East Pacific',description:'Between quiet details and the rhythm of city life.',cover:photos.tokyo,albums:[{id:'streets',name:'Tokyo streets',description:'Everyday moments in the city.',photos:[photos.tokyo]},{id:'night',name:'After dark',description:'The city in a different light.',photos:[photos.shibuya]}]},
@@ -185,14 +212,17 @@ function buildLocations(entries){
   const meta=fallbackLocations.find(l=>l.id===encodeURIComponent(loc));
   const list=[...albums].sort(([a],[b])=>sortName(a,b)).map(([name,images])=>{
    const id=encodeURIComponent(name), prior=meta?.albums.find(a=>a.id===id);
-   images.sort((a,b)=>sortName(a.file,b.file));
+   images.sort((a,b)=>{
+    if(loc==='germany'&&prior){const rank=p=>{const i=prior.photos.findIndex(q=>q.src===p.src);return i<0?Infinity:i;};const ar=rank(a),br=rank(b);if(ar!==br)return ar-br;}
+    return sortName(a.file,b.file);
+   });
    return {id,name:prior?.name||titleCase(name),description:prior?.description||'A collection of photographs.',photos:images};
   });
   return {id:encodeURIComponent(loc),name:meta?.name||titleCase(loc),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
  });
  return [...originals,...stockLocations.filter(l=>!originals.some(o=>o.id===l.id))];
 }
-const cacheKey='raymond-photography-tree-v1';
+const cacheKey='raymond-photography-tree-v2';
 let pendingLocations=null;
 function applyLocations(next){
  if(JSON.stringify(next)===JSON.stringify(locations))return;
@@ -260,7 +290,7 @@ function updateNav(){let current=homeMode?(document.getElementById('about')?.get
 function updateScroll(){updateNav();let y=scrollY,max=document.documentElement.scrollHeight-innerHeight;document.querySelector('#progress').style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';nav.classList.toggle('scrolled',y>30);let hero=document.querySelector('.hero-image');if(hero&&!reduced&&!touchScreen.matches)hero.style.setProperty('--parallax',Math.min(y*.24,innerHeight*.27)+'px');let ch=app.querySelector('.chapter-image');if(ch&&!reduced&&!touchScreen.matches)ch.style.setProperty('--chapter-shift',Math.min(y*.17,innerHeight*.18)+'px')}
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateScroll();ticking=false})}},{passive:true});addEventListener('resize',updateScroll);
 function showPhoto(){let p=activePhotos[activeIndex];if(!p)return;let im=document.querySelector('#largePhoto');im.classList.remove('photo-enter');if(!touchScreen.matches&&!reduced)void im.offsetWidth;im.src=imageUrl(p,3200);im.alt=p.title;if(!touchScreen.matches&&!reduced)im.classList.add('photo-enter');if(activePhotos.length>1){let preload=new Image();preload.src=imageUrl(activePhotos[(activeIndex+1)%activePhotos.length],3200);}document.querySelector('#photoCount').textContent=`${activeIndex+1} / ${activePhotos.length}`;document.querySelector('#photoCaption').innerHTML=`${p.place?`<span class="viewer-place">${esc(p.place)}</span>`:""}<strong>${esc(p.title)}</strong>${p.caption?`<span class="viewer-description">${esc(p.caption)}</span>`:""}<br>${credits(p)}<div class="viewer-hint">${activePhotos.length>1?'<svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16 M14 6l6 6-6 6"/></svg> Navigate &nbsp; · &nbsp;':''} Esc to close</div>`;document.querySelector('#prev').hidden=activePhotos.length<2;document.querySelector('#next').hidden=activePhotos.length<2;}
-function openPhoto(i){soundCue();lastFocus=document.activeElement;activeIndex=i;showPhoto();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.classList.add('viewer-open');document.body.style.overflow='hidden';document.querySelector('#close').focus({preventScroll:true})}
+function openPhoto(i){lastFocus=document.activeElement;activeIndex=i;showPhoto();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.classList.add('viewer-open');document.body.style.overflow='hidden';document.querySelector('#close').focus({preventScroll:true})}
 function closePhoto(restore=true){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.documentElement.classList.remove('viewer-open');document.body.style.overflow='';if(restore)lastFocus?.focus({preventScroll:true});if(restore&&pendingLocations){const next=pendingLocations;pendingLocations=null;applyLocations(next);}}
 function step(d){activeIndex=(activeIndex+d+activePhotos.length)%activePhotos.length;showPhoto()}
 document.querySelector('#close').onclick=()=>closePhoto();document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);lb.addEventListener('click',e=>{if(e.target===lb)closePhoto()});
@@ -274,22 +304,6 @@ viewerImage.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.chan
 menu.onclick=()=>{let open=navlinks.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
 // Leave the layout intact when a remote placeholder cannot be loaded.
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.classList.add('image-error')},true);
-
-// Quiet, short, original photo-opening sound. No ambient loops, navigation sounds or music.
-let soundContext=null,soundMaster=null,soundEnabled=false,lastCue=-Infinity,soundBusy=false,cueIndex=0;
-const soundToggle=document.getElementById('soundToggle'),soundLabel=document.getElementById('soundLabel');
-function soundUI(){soundToggle.setAttribute('aria-pressed',String(soundEnabled));soundToggle.setAttribute('aria-label',soundEnabled?'Mute photo-opening sounds':'Enable photo-opening sounds');soundLabel.textContent=soundEnabled?'Sound on':'Sound off';}
-function buildSound(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Audio not supported');soundContext=new AC();soundMaster=soundContext.createGain();soundMaster.gain.value=0;soundMaster.connect(soundContext.destination);}
-async function toggleSound(){if(soundBusy)return;soundBusy=true;try{if(!soundContext)buildSound();if(!soundEnabled){await soundContext.resume();soundEnabled=true;}else soundEnabled=false;const t=soundContext.currentTime;soundMaster.gain.cancelScheduledValues(t);soundMaster.gain.setTargetAtTime(soundEnabled&&!document.hidden?.85:0,t,.018);soundUI();}catch(e){soundEnabled=false;soundUI();soundLabel.textContent='Unavailable';console.warn(e);}finally{soundBusy=false;}}
-function makePhotoCue(c,variation){
- // A rounded felt-like tap: soft attack, rapidly damped partials, no abrupt cuts.
- const f=[475,495,483,506,490][variation%5],duration=.22,n=Math.ceil(c.sampleRate*duration),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let peak=0;
- for(let i=0;i<n;i++){const t=i/c.sampleRate,attack=1-Math.exp(-t/.006),tail=Math.pow(Math.max(0,1-t/duration),2);const sample=attack*tail*(Math.sin(2*Math.PI*f*t)*Math.exp(-t/.042)+.16*Math.sin(2*Math.PI*f*1.57*t)*Math.exp(-t/.023)+.045*Math.sin(2*Math.PI*f*2.31*t)*Math.exp(-t/.012));d[i]=sample;peak=Math.max(peak,Math.abs(sample));}
- const level=.028/Math.max(peak,.001);for(let i=0;i<n;i++)d[i]*=level;return b;
-}
-function soundCue(){if(!soundEnabled||document.hidden||!soundContext||soundContext.state!=='running')return;const c=soundContext,t=c.currentTime;if(t-lastCue<.28)return;lastCue=t;const source=c.createBufferSource();source.buffer=makePhotoCue(c,cueIndex++);source.connect(soundMaster);source.onended=()=>source.disconnect();source.start();}
-soundToggle.addEventListener('click',toggleSound);
-document.addEventListener('visibilitychange',()=>{if(soundContext&&soundMaster){const t=soundContext.currentTime;soundMaster.gain.cancelScheduledValues(t);soundMaster.gain.setTargetAtTime(soundEnabled&&!document.hidden?.85:0,t,.018);}});
 
 document.querySelector('#year').textContent=new Date().getFullYear();addEventListener('hashchange',()=>{if(pendingLocations){locations=pendingLocations;pendingLocations=null;homeMode=false;}route();});route();syncGalleries();
 </script>
