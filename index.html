@@ -121,6 +121,54 @@ img[data-focus="tower"]{object-position:50% 26% !important;transform-origin:50% 
 .chapter-page[data-location="france"][data-album="paris"] .editorial-grid .image-wrap img[data-focus="tower"]{object-fit:contain;object-position:center!important;animation:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce),(pointer:coarse){.chapter-image img[data-focus="tower"]{animation:none}}
 
+
+/* Netherlands only — a separate editorial chapter, no changes to other galleries. */
+.nl-page{--nl-ink:#eae8e0;--nl-muted:#b0b1a5;--nl-accent:#c7cda9;--nl-line:#ffffff28;--nl-gutter:clamp(22px,6vw,100px);background:#141813;color:var(--nl-ink);overflow:hidden;padding-top:100px}
+.nl-page .nl-shell{max-width:1540px;margin:0 auto;padding-inline:var(--nl-gutter)}
+.nl-page .nl-topline{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0 24px;border-bottom:1px solid var(--nl-line);font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:var(--nl-muted)}
+.nl-page .nl-topline a:hover{color:var(--nl-ink)}
+.nl-page .nl-lead{display:grid;grid-template-columns:minmax(0, .83fr) minmax(0,1.17fr);gap:clamp(24px,4vw,70px);align-items:center;padding:clamp(32px,6vw,94px) 0 clamp(40px,7vw,104px)}
+.nl-page .nl-kicker{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--nl-accent)}
+.nl-page h1{font:400 clamp(55px,7.8vw,126px)/.92 Georgia,serif;letter-spacing:-.065em;margin:22px 0 28px;overflow-wrap:normal}
+.nl-page h1 em{font-weight:400;color:var(--nl-accent)}
+.nl-page .nl-lead p,.nl-page .nl-note p{font-size:clamp(14px,1.25vw,17px);line-height:1.8;color:var(--nl-muted);max-width:34ch}
+.nl-page .nl-lead .scroll-link{margin-top:32px;display:inline-flex}
+.nl-page .nl-lead-copy{animation:nl-rise 1s var(--ease) both}
+.nl-page .nl-lead-photo{animation:nl-rise 1.2s .16s var(--ease) both}
+.nl-page .nl-photo{display:block;width:100%;padding:0;margin:0;background:transparent;border:0;text-align:left;color:inherit;min-width:0}
+.nl-page .nl-frame{display:block;overflow:hidden;background:#20251d;position:relative;line-height:0}
+.nl-page .nl-frame img{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain;transition:transform .9s var(--ease);transform-origin:center}
+.nl-page .nl-photo:hover .nl-frame img{transform:scale(1.025)}
+.nl-page .nl-caption{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:18px 0 19px;border-bottom:1px solid var(--nl-line)}
+.nl-page .nl-caption small{font-size:9px;color:var(--nl-accent);text-transform:uppercase;letter-spacing:.17em;line-height:1.5;grid-column:1/-1}
+.nl-page .nl-caption strong{font:400 clamp(23px,2.8vw,39px)/1.06 Georgia,serif;letter-spacing:-.035em}
+.nl-page .nl-caption .nl-detail{font:italic 400 15px/1.5 Georgia,serif;color:var(--nl-muted);grid-column:1/-1}
+.nl-page .nl-caption .nl-arrow{font-size:22px;font-weight:300;color:var(--nl-accent)}
+.nl-page .nl-section{padding-block:clamp(60px,10vw,150px);border-top:1px solid var(--nl-line)}
+.nl-page .nl-heading{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(28px,5vw,70px)}
+.nl-page .nl-heading span{font:400 12px/1 Arial,sans-serif;letter-spacing:.16em;color:var(--nl-accent)}
+.nl-page .nl-heading h2,.nl-page .nl-note h2{font:400 clamp(36px,5.5vw,88px)/.98 Georgia,serif;letter-spacing:-.055em}
+.nl-page .nl-duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(25px,7vw,108px);align-items:start}
+.nl-page .nl-duo .nl-photo:nth-child(2){margin-top:clamp(35px,12vw,190px)}
+.nl-page .nl-duo .nl-photo:first-child .nl-frame img{max-height:74svh}
+.nl-page .nl-duo .nl-photo:nth-child(2) .nl-frame img{max-height:58svh}
+.nl-page .nl-wind{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,8vw,120px);align-items:center}
+.nl-page .nl-note h2{margin:18px 0 23px}
+.nl-page .nl-wind .nl-frame img{max-height:78svh}
+.nl-page .nl-finale{max-width:1080px;margin:0 auto}
+.nl-page .nl-finale .nl-frame img{max-height:77svh}
+.nl-page .nl-finale .nl-caption{padding-bottom:25px}
+.nl-page .nl-photo.reveal{transition:opacity .9s var(--ease),transform 1.2s var(--ease);transition-delay:var(--delay,0ms)}
+.nl-page .nl-photo.reveal.pending{transform:translateY(55px)}
+.nl-page .nl-duo .nl-photo.reveal.pending:nth-child(1){transform:translate(-24px,45px)}
+.nl-page .nl-duo .nl-photo.reveal.pending:nth-child(2){transform:translate(24px,70px)}
+.nl-page .nl-photo.reveal.pending .nl-frame{clip-path:inset(0 0 12% 0)}
+.nl-page .nl-photo.reveal.visible .nl-frame{clip-path:inset(0);transition:clip-path 1.25s var(--ease)}
+.nl-page .nl-ending{padding-block:20px 70px}
+@keyframes nl-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.nl-page{padding-top:87px}.nl-page .nl-lead,.nl-page .nl-duo,.nl-page .nl-wind{grid-template-columns:1fr}.nl-page .nl-lead{gap:32px}.nl-page h1{font-size:clamp(55px,12vw,95px)}.nl-page .nl-duo .nl-photo:nth-child(2){margin-top:20px;margin-left:auto;width:86%}.nl-page .nl-topline{font-size:9px;letter-spacing:.1em}.nl-page .nl-frame img{max-height:72svh}.nl-page .nl-heading{gap:12px}}
+@media(prefers-reduced-motion:reduce){.nl-page .nl-photo.reveal.pending{opacity:1!important;transform:none!important}.nl-page .nl-photo.reveal.pending .nl-frame{clip-path:none!important}.nl-page .nl-photo:hover .nl-frame img{transform:none}}
+
 </style>
 </head>
 <body>
@@ -296,10 +344,53 @@ const versaillesPhotos=[
     "caption": "Ornate gilding and marble frame a quiet corner of the palace."
   }
 ];
+const netherlandsPhotos=[
+  {
+    "src": "photos/netherlands/between-wind-and-water/IMG_1780.jpeg",
+    "title": "Between wind and water",
+    "place": "Zaanse Schans · Netherlands",
+    "caption": "Two windmills stand as reminders of a landscape shaped by wind.",
+    "stock": false,
+    "ratio": 1.5
+  },
+  {
+    "src": "photos/netherlands/between-wind-and-water/IMG_1741.jpeg",
+    "title": "Along the streets of Amsterdam",
+    "place": "Amsterdam · Netherlands",
+    "caption": "A moment in the rhythm of the Dutch capital.",
+    "stock": false,
+    "ratio": 1.5
+  },
+  {
+    "src": "photos/netherlands/between-wind-and-water/IMG_1751.jpeg",
+    "title": "Within royal walls",
+    "place": "Royal Palace · Amsterdam, Netherlands",
+    "caption": "An encounter with the ornate interior of the Royal Palace.",
+    "stock": false,
+    "ratio": 1.5
+  },
+  {
+    "src": "photos/netherlands/between-wind-and-water/IMG_1786.jpeg",
+    "title": "Colors of the wind",
+    "place": "Zaanse Schans · Netherlands",
+    "caption": "The Dutch tricolor set against the silhouette of a windmill.",
+    "stock": false,
+    "ratio": 1.5
+  },
+  {
+    "src": "photos/netherlands/between-wind-and-water/IMG_1800.jpeg",
+    "title": "A different angle",
+    "place": "Cube Houses · Rotterdam, Netherlands",
+    "caption": "Rotterdam reimagines the familiar geometry of a home.",
+    "stock": false,
+    "ratio": 1.5
+  }
+];
 let locations=[
  {id:"switzerland",name:"Switzerland",region:"Europe · Alps",description:"Turquoise lakes, alpine villages and quiet moments beneath the mountains.",cover:swissPhotos[0],albums:[{id:"between-the-alps",name:"Between the Alps",description:"A photographic journey through Switzerland.",photos:swissPhotos}]},
  {id:"germany",name:"Germany",region:"Europe · Bavaria",description:"Fairytale castles, forested mountains and the enduring architecture of Bavaria.",cover:germanyPhotos[0],albums:[{id:"between-castles-and-cathedrals",name:"Between Castles and Cities",description:"From the foothills of the Alps to the historic heart of Munich.",photos:germanyPhotos}]},
  {id:"france",name:"France",region:"Europe · France",description:"From the streets of Paris to the Gothic vaults of Reims and the gilded halls of Versailles, a study of light, stone and history.",cover:parisPhotos[2],albums:[{id:"paris",name:"Paris",description:"City streets, enduring monuments and the changing light of the French capital.",photos:parisPhotos},{id:"reims",name:"Reims",description:"A study of Gothic architecture, sculpted stone and vaulted heavens.",photos:reimsPhotos},{id:"versailles",name:"Versailles",description:"Golden ornament, painted ceilings and the quiet details of royal grandeur.",photos:versaillesPhotos}]},
+ {id:"netherlands",name:"Netherlands",region:"Europe · Low Countries",description:"Historic streets, open skies, windmills and unexpected geometry — a journey through the Dutch landscape.",cover:netherlandsPhotos[0],albums:[{id:"between-wind-and-water",name:"Between Wind and Water",description:"From Amsterdam to Zaanse Schans and Rotterdam, a study in contrasts.",photos:netherlandsPhotos}]},
  {id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]},
  {id:'iceland',name:'Iceland',region:'Europe · North Atlantic',description:'A landscape shaped by water, fire and time.',cover:photos.falls,albums:[{id:'waterfalls',name:'Waterfalls',description:'The movement of water.',photos:[photos.falls]},{id:'highlands',name:'Volcanic landscapes',description:'Textures of a wild landscape.',photos:[photos.highlands]}]},
  {id:'japan',name:'Japan',region:'Asia · East Pacific',description:'Between quiet details and the rhythm of city life.',cover:photos.tokyo,albums:[{id:'streets',name:'Tokyo streets',description:'Everyday moments in the city.',photos:[photos.tokyo]},{id:'night',name:'After dark',description:'The city in a different light.',photos:[photos.shibuya]}]},
@@ -308,6 +399,7 @@ let locations=[
 // Automatic galleries: photos/<location>/<album>/<image>.
 const fallbackLocations=locations.slice();
 const franceCollection=fallbackLocations.find(l=>l.id==='france');
+const netherlandsCollection=fallbackLocations.find(l=>l.id==='netherlands');
 const franceMetadata=new Map(franceCollection.albums.flatMap(a=>a.photos).map(p=>[p.src,p]));
 function curatedPhoto(p){return franceMetadata.get(p.src)||p;}
 const stockLocations=fallbackLocations.filter(l=>l.cover.stock);
@@ -317,7 +409,7 @@ function buildLocations(entries){
  const groups=new Map();
  for(const e of entries){
   if(e.type!=='blob'||typeof e.path!=='string')continue;
-  if(/^photos\/(germany|france)\//i.test(e.path))continue;
+  if(/^photos\/(germany|france|netherlands)\//i.test(e.path))continue;
   const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
   if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
   const [,loc,album,file]=m;
@@ -349,9 +441,9 @@ function buildLocations(entries){
  });
  merged.push({...germany,cover:curated[0],albums:[{...germany.albums[0],photos:curated}]});
  // France is intentionally a fixed nine-image collection in three albums.
- merged.push(franceCollection);
+ merged.push(franceCollection,netherlandsCollection);
  for(const l of fallbackLocations){
-  if(l.id==='germany'||l.id==='france')continue;
+  if(['germany','france','netherlands'].includes(l.id))continue;
   const found=merged.find(o=>o.id===l.id);
   if(!found){merged.push(l);continue;}
   if(l.cover.stock)continue;
@@ -364,8 +456,8 @@ function buildLocations(entries){
   }
   found.cover=found.albums.find(a=>a.id===l.albums[0].id)?.photos[0]||found.cover;
  }
- const order=['switzerland','germany','france'];
- return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?4:3;return rank(a)-rank(b);});
+ const order=['switzerland','germany','france','netherlands'];
+ return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?5:4;return rank(a)-rank(b);});
 }
 const cacheKey='raymond-photography-tree-v10';
 let pendingLocations=null;
@@ -428,7 +520,13 @@ function chapterBand(l,a){return `<div class="chapter-band"><span>${esc(l.name)}
 function chapterEnd(l){const next=locations[(locations.indexOf(l)+1)%locations.length];return `<div class="chapter-end"><a class="next-link" href="#collections"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All locations</a>${next&&next!==l?`<a class="chapter-next" href="#location/${next.id}">Next: ${esc(next.name)} <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>`:''}</div>`}
 function wireChapter(){app.querySelectorAll('[data-chapter-scroll]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.querySelector(b.getAttribute('href'))?.scrollIntoView({behavior:reduced?'instant':'smooth'});}));app.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>openPhoto(Number(b.dataset.photo))));}
 function renderLocation(l){if(l.albums.length===1){renderAlbum(l,l.albums[0]);return;}homeMode=false;nav.classList.add('inner','chapter-nav');app.innerHTML=`<article class="chapter-page" data-location="${esc(l.id)}">${chapterHero(l)}${chapterBand(l)}<section class="chapter-body" id="chapter-albums"><div class="chapter-intro reveal"><div><span class="eyebrow">The collections</span><h2>Explore the albums.</h2></div><p>${esc(l.description)}</p></div><div class="album-grid">${l.albums.map(a=>`<a class="album-card reveal" href="#location/${l.id}/${a.id}"><div class="image-wrap">${img(a.photos[0])}<span class="image-overlay"><span>View album</span><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></span></div><div class="card-meta"><div><h3>${esc(a.name)}</h3><p>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'}</p></div><span class="arrow"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></a>`).join('')}</div>${chapterEnd(l)}</section></article>`;wireChapter();}
-function renderAlbum(l,a){homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos.map(curatedPhoto);app.innerHTML=`<article class="chapter-page" data-location="${esc(l.id)}" data-album="${esc(a.id)}">${chapterHero(l,a)}${chapterBand(l,a)}<section class="chapter-body" id="gallery"><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic series / ${String(l.albums.indexOf(a)+1).padStart(2,'0')}</span><h2>${esc(a.name)}.</h2></div><p>${esc(a.description)}<br> Select a photograph to view it in full.</p></div><div class="photo-grid editorial-grid">${activePhotos.map((p,i)=>`<button class="photo reveal" style="--photo-ratio:${Number(p.ratio)||1.5}" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place||l.name)}${p.stock?' · Stock preview':''}</small><strong>${esc(p.title)}</strong>${p.caption?`<em>${esc(p.caption)}</em>`:''}</div><span class="photo-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></button>`).join('')}</div>${a.photos.some(p=>p.stock)?'<p class="stock-note">Stock previews. Select a photograph to see its credit and source.</p>':''}${l.albums.length>1?`<div class="album-controls"><a class="next-link" href="#location/${l.id}"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All ${esc(l.name)} albums</a></div>`:''}${chapterEnd(l)}</section></article>`;wireChapter();}
+function renderNetherlands(l,a){
+ homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos;
+ const photo=(i,extra='')=>{const p=activePhotos[i];return `<button class="nl-photo ${extra}" data-photo="${i}" aria-label="View ${esc(p.title)}"><span class="nl-frame">${img(p,2000,i===0)}</span><span class="nl-caption"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place)}</small><strong>${esc(p.title)}</strong><span class="nl-arrow" aria-hidden="true">↗</span><span class="nl-detail">${esc(p.caption)}</span></span></button>`;};
+ app.innerHTML=`<article class="chapter-page nl-page" data-location="netherlands" data-album="between-wind-and-water"><div class="nl-shell"><div class="nl-topline"><a href="#collections">← All locations</a><span>Netherlands / Chapter ${String(locations.indexOf(l)+1).padStart(2,'0')}</span><span>05 photographs</span></div><section class="nl-lead"><div class="nl-lead-copy"><span class="nl-kicker">A Dutch photographic journal</span><h1>Between<br><em>wind</em> and<br>water.</h1><p>${esc(a.description)}</p><a class="scroll-link" href="#gallery" data-chapter-scroll><span aria-hidden="true">↓</span> Follow the journey</a></div><div class="nl-lead-photo">${photo(0)}</div></section><section class="nl-section" id="gallery"><div class="nl-heading reveal"><span>01 /</span><h2>City &amp; ceremony.</h2></div><div class="nl-duo">${photo(1,'reveal')}${photo(2,'reveal')}</div></section><section class="nl-section nl-wind"><div class="nl-note reveal"><span class="nl-kicker">02 / Zaanse Schans</span><h2>Where the<br>wind goes.</h2><p>A return to the open landscape, where a national symbol meets a familiar Dutch silhouette.</p></div>${photo(3,'reveal')}</section><section class="nl-section"><div class="nl-heading reveal"><span>03 /</span><h2>Beyond the ordinary.</h2></div><div class="nl-finale">${photo(4,'reveal')}</div></section><div class="nl-ending">${chapterEnd(l)}</div></div></article>`;
+ wireChapter();
+}
+function renderAlbum(l,a){if(l.id==='netherlands'){renderNetherlands(l,a);return;}homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos.map(curatedPhoto);app.innerHTML=`<article class="chapter-page" data-location="${esc(l.id)}" data-album="${esc(a.id)}">${chapterHero(l,a)}${chapterBand(l,a)}<section class="chapter-body" id="gallery"><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic series / ${String(l.albums.indexOf(a)+1).padStart(2,'0')}</span><h2>${esc(a.name)}.</h2></div><p>${esc(a.description)}<br> Select a photograph to view it in full.</p></div><div class="photo-grid editorial-grid">${activePhotos.map((p,i)=>`<button class="photo reveal" style="--photo-ratio:${Number(p.ratio)||1.5}" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place||l.name)}${p.stock?' · Stock preview':''}</small><strong>${esc(p.title)}</strong>${p.caption?`<em>${esc(p.caption)}</em>`:''}</div><span class="photo-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></button>`).join('')}</div>${a.photos.some(p=>p.stock)?'<p class="stock-note">Stock previews. Select a photograph to see its credit and source.</p>':''}${l.albums.length>1?`<div class="album-controls"><a class="next-link" href="#location/${l.id}"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All ${esc(l.name)} albums</a></div>`:''}${chapterEnd(l)}</section></article>`;wireChapter();}
 function watch(){observer?.disconnect();if(reduced||!('IntersectionObserver'in window))return;observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px 0px 0px'});app.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--delay',((i%3)*65)+'ms');if(el.getBoundingClientRect().top>innerHeight*.85 && !el.classList.contains('visible'))el.classList.add('pending');observer.observe(el)});}
 function route(){closePhoto(false);let path=location.hash.slice(1)||'home',parts=path.split('/');if(parts[0]==='location'){let l=parts[1]==='france'?franceCollection:locations.find(x=>x.id===parts[1]);let a=l?.albums.find(x=>x.id===parts[2]);if(l){if(a)renderAlbum(l,a);else renderLocation(l);window.scrollTo({top:0,behavior:'instant'});}else{renderHome();window.scrollTo({top:0,behavior:'instant'});}}else{if(!homeMode||!app.children.length)renderHome();requestAnimationFrame(()=>{document.getElementById(['home','collections','about'].includes(path)?path:'home')?.scrollIntoView({behavior:reduced?'instant':'smooth'});});}navlinks.classList.remove('open');menu.setAttribute('aria-expanded','false');document.title=parts[0]==='location'?(app.querySelector('h1')?.textContent||'Locations')+' — Raymond Chen':'Raymond Chen — Photography';updateNav();watch();updateScroll();}
 function updateNav(){let current=homeMode?(document.getElementById('about')?.getBoundingClientRect().top<innerHeight*.45?'#about':document.getElementById('collections')?.getBoundingClientRect().top<innerHeight*.5?'#collections':'#home'):'#collections';navlinks.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')===current)));}
