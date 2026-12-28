@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="portfolio-version" content="6.5"><meta name="theme-color" content="#10110f"><meta name="description" content="Raymond Chen — a photography portfolio, organized by place.">
+<meta name="portfolio-version" content="6.6"><meta name="theme-color" content="#10110f"><meta name="description" content="Raymond Chen — a photography portfolio, organized by place.">
 <title>Raymond Chen — Photography</title>
 <style>
 :root{--bg:#10110f;--paper:#eae8e0;--muted:#a5a69e;--line:#ffffff23;--accent:#d9c7a3;--pad:clamp(22px,6vw,100px)}
@@ -208,6 +208,248 @@ const fallbackLocations=locations.slice();
 const stockLocations=fallbackLocations.filter(l=>l.cover.stock);
 const titleCase=s=>s.replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
 const sortName=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+// Curated editorial metadata for original and previously renamed photographs.
+const editorialPhotoMeta={
+ "france/paris/img_2070": {
+  "title": "The Louvre in golden light",
+  "place": "Paris, France",
+  "caption": "Warm light falls across the Louvre beneath a dramatic sky."
+ },
+ "france/paris/01-louvre-golden-light": {
+  "title": "The Louvre in golden light",
+  "place": "Paris, France",
+  "caption": "Warm light falls across the Louvre beneath a dramatic sky."
+ },
+ "france/paris/img_2062": {
+  "title": "After the storm",
+  "place": "Paris, France",
+  "caption": "A Parisian street beneath gathering clouds."
+ },
+ "france/paris/02-paris-storm-light": {
+  "title": "After the storm",
+  "place": "Paris, France",
+  "caption": "A Parisian street beneath gathering clouds."
+ },
+ "france/paris/03-cafe-panis": {
+  "title": "Café Panis",
+  "place": "Paris, France",
+  "caption": "A street-side café in the heart of Paris."
+ },
+ "france/paris/03-eiffel-tower": {
+  "title": "Along the Seine",
+  "place": "Paris, France",
+  "caption": "The Eiffel Tower rises above the city and the river."
+ },
+ "france/paris/04-eiffel-tower": {
+  "title": "Along the Seine",
+  "place": "Paris, France",
+  "caption": "The Eiffel Tower rises above the city and the river."
+ },
+ "france/paris/img_2042": {
+  "title": "Paris after dark",
+  "place": "Paris, France",
+  "caption": "The Arc de Triomphe illuminated against the night sky."
+ },
+ "france/paris/05-arc-de-triomphe": {
+  "title": "Paris after dark",
+  "place": "Paris, France",
+  "caption": "The Arc de Triomphe illuminated against the night sky."
+ },
+ "france/versailles/img_1370": {
+  "title": "The Hall of Mirrors",
+  "place": "Palace of Versailles, France",
+  "caption": "Chandeliers hang beneath an elaborately decorated ceiling."
+ },
+ "france/versailles/01-hall-of-mirrors": {
+  "title": "The Hall of Mirrors",
+  "place": "Palace of Versailles, France",
+  "caption": "Chandeliers hang beneath an elaborately decorated ceiling."
+ },
+ "france/versailles/img_1373": {
+  "title": "Gilded reflections",
+  "place": "Palace of Versailles, France",
+  "caption": "Gold details and mirrors frame the palace interior."
+ },
+ "france/versailles/02-gilded-reflections": {
+  "title": "Gilded reflections",
+  "place": "Palace of Versailles, France",
+  "caption": "Gold details and mirrors frame the palace interior."
+ },
+ "france/reims/img_1940": {
+  "title": "Reims Cathedral",
+  "place": "Reims Cathedral, France",
+  "caption": "The Gothic façade is covered in finely carved stonework."
+ },
+ "france/reims/01-reims-cathedral": {
+  "title": "Reims Cathedral",
+  "place": "Reims Cathedral, France",
+  "caption": "The Gothic façade is covered in finely carved stonework."
+ },
+ "france/reims/img_1946": {
+  "title": "Stories in stone",
+  "place": "Reims Cathedral, France",
+  "caption": "Carved figures fill the cathedral’s ornate stone façade."
+ },
+ "france/reims/02-stories-in-stone": {
+  "title": "Stories in stone",
+  "place": "Reims Cathedral, France",
+  "caption": "Carved figures fill the cathedral’s ornate stone façade."
+ },
+ "france/reims/shared1": {
+  "title": "Beneath the vaulted ceiling",
+  "place": "Reims Cathedral, France",
+  "caption": "The cathedral’s soaring arches draw the eye upward."
+ },
+ "france/reims/03-vaulted-heavens": {
+  "title": "Beneath the vaulted ceiling",
+  "place": "Reims Cathedral, France",
+  "caption": "The cathedral’s soaring arches draw the eye upward."
+ },
+ "netherlands/between-wind-and-water/img_1741": {
+  "title": "Along the streets of Amsterdam",
+  "place": "Amsterdam, Netherlands",
+  "caption": "A glimpse of everyday life along the streets of Amsterdam."
+ },
+ "netherlands/between-wind-and-water/img_1751": {
+  "title": "Within royal walls",
+  "place": "Royal Palace, Amsterdam, Netherlands",
+  "caption": "Ornate details fill the interior of Amsterdam’s Royal Palace."
+ },
+ "netherlands/between-wind-and-water/img_1780": {
+  "title": "Between wind and water",
+  "place": "Zaanse Schans, Netherlands",
+  "caption": "Two traditional Dutch windmills stand side by side."
+ },
+ "netherlands/between-wind-and-water/img_1786": {
+  "title": "Colors of the wind",
+  "place": "Zaanse Schans, Netherlands",
+  "caption": "The Dutch flag flies beside a traditional windmill."
+ },
+ "netherlands/between-wind-and-water/img_1800": {
+  "title": "A different angle",
+  "place": "Rotterdam, Netherlands",
+  "caption": "The geometric forms of Rotterdam’s Cube Houses turn familiar architecture on its head."
+ },
+ "national-parks/grand-canyon-national-park/img_4114": {
+  "title": "A sense of scale",
+  "place": "Grand Canyon National Park, Arizona",
+  "caption": "A tiny figure is dwarfed by the expanse of the canyon."
+ },
+ "national-parks/grand-canyon-national-park/img_4133": {
+  "title": "At the edge",
+  "place": "Grand Canyon National Park, Arizona",
+  "caption": "A lone figure stands against the vast canyon landscape."
+ },
+ "national-parks/grand-canyon-national-park/img_4173": {
+  "title": "Above the canyon",
+  "place": "Grand Canyon National Park, Arizona",
+  "caption": "A solitary bird crosses the open sky above the canyon."
+ },
+ "national-parks/grand-canyon-national-park/img_4179": {
+  "title": "Layers of time",
+  "place": "Grand Canyon National Park, Arizona",
+  "caption": "Bands of rock stretch into the distance beneath the clouds."
+ },
+ "national-parks/yellowstone-national-park/img_5355": {
+  "title": "A restless landscape",
+  "place": "Yellowstone National Park, USA",
+  "caption": "Steam and mineral deposits mark the geothermal basin."
+ },
+ "national-parks/yellowstone-national-park/img_5423": {
+  "title": "Golden terraces",
+  "place": "Yellowstone National Park, USA",
+  "caption": "Mineral terraces trace golden patterns across the landscape."
+ },
+ "national-parks/yellowstone-national-park/img_5433": {
+  "title": "Open country",
+  "place": "Yellowstone National Park, USA",
+  "caption": "Rolling hills stretch beneath a broad, cloud-filled sky."
+ },
+ "national-parks/yellowstone-national-park/img_5486": {
+  "title": "Into the light",
+  "place": "Yellowstone National Park, USA",
+  "caption": "Sunlight catches the steam rising from the ground."
+ },
+ "national-parks/yellowstone-national-park/img_5497": {
+  "title": "Lost in the steam",
+  "place": "Yellowstone National Park, USA",
+  "caption": "A human silhouette emerges through drifting geothermal steam."
+ },
+ "national-parks/yellowstone-national-park/img_5515": {
+  "title": "Along the river",
+  "place": "Yellowstone National Park, USA",
+  "caption": "Steam rises beside the river, softening the surrounding landscape."
+ },
+ "national-parks/grand-teton-national-park/6e34b661d49c584cc760c830ba2b5265": {
+  "title": "Beneath the Tetons",
+  "place": "Grand Teton National Park, Wyoming",
+  "caption": "A lake lies beneath the rugged mountain peaks."
+ },
+ "national-parks/grand-teton-national-park/img_5670": {
+  "title": "Clouds over the Tetons",
+  "place": "Grand Teton National Park, Wyoming",
+  "caption": "Clouds gather above the jagged mountain range."
+ },
+ "national-parks/grand-teton-national-park/img_5673": {
+  "title": "A mountain portrait",
+  "place": "Grand Teton National Park, Wyoming",
+  "caption": "The steep mountain slopes fill a vertical frame."
+ },
+ "national-parks/rocky-mountain-national-park/img_4962": {
+  "title": "Across the valley",
+  "place": "Rocky Mountain National Park, Colorado",
+  "caption": "An expansive mountain valley stretches toward distant peaks."
+ },
+ "national-parks/rocky-mountain-national-park/img_5059": {
+  "title": "A quiet lake",
+  "place": "Rocky Mountain National Park, Colorado",
+  "caption": "Branches and rocks frame a lake tucked into the forest."
+ },
+ "national-parks/rocky-mountain-national-park/img_5091": {
+  "title": "Among the pines",
+  "place": "Rocky Mountain National Park, Colorado",
+  "caption": "Pine trees overlook the still waters of a mountain lake."
+ },
+ "national-parks/arches-national-park/img_4738": {
+  "title": "Standing alone",
+  "place": "Arches National Park, Utah",
+  "caption": "An isolated sandstone formation rises from the desert."
+ },
+ "national-parks/arches-national-park/img_4806": {
+  "title": "Walls of sandstone",
+  "place": "Arches National Park, Utah",
+  "caption": "A monumental sandstone cliff dominates the landscape."
+ },
+ "national-parks/arches-national-park/img_4858": {
+  "title": "Balanced Rock",
+  "place": "Arches National Park, Utah",
+  "caption": "A small human figure reveals the scale of the rock formation."
+ },
+ "national-parks/arches-national-park/img_4942": {
+  "title": "A natural arch",
+  "place": "Arches National Park, Utah",
+  "caption": "A sandstone arch frames the open desert landscape."
+ },
+ "national-parks/glen-canyon/img_4229": {
+  "title": "Between canyon walls",
+  "place": "Glen Canyon, USA",
+  "caption": "Water winds between towering sandstone walls."
+ },
+ "national-parks/glen-canyon/img_4537": {
+  "title": "On the water",
+  "place": "Glen Canyon, USA",
+  "caption": "Kayakers pass beneath the cliffs of Glen Canyon."
+ },
+ "national-parks/glen-canyon/img_4560": {
+  "title": "The scale of the canyon",
+  "place": "Glen Canyon, USA",
+  "caption": "A distant boat appears small against towering sandstone cliffs."
+ }
+};
+function editorialMetadata(loc,album,file){
+ const key=[loc,album,file.replace(/\.[^.]+$/,'')].map(x=>x.toLowerCase()).join('/');
+ return editorialPhotoMeta[key];
+}
 function buildLocations(entries){
  const groups=new Map();
  for(const e of entries){
@@ -220,7 +462,7 @@ function buildLocations(entries){
   if(!groups.has(loc))groups.set(loc,new Map());
   const albums=groups.get(loc);if(!albums.has(album))albums.set(album,[]);
   const src=e.path.split('/').map(encodeURIComponent).join('/');
-  const known=fallbackLocations.flatMap(l=>l.albums.flatMap(a=>a.photos)).find(p=>p.src===src);
+  const known=editorialMetadata(loc,album,file)||fallbackLocations.flatMap(l=>l.albums.flatMap(a=>a.photos)).find(p=>p.src===src);
   albums.get(album).push({src,title:known?.title||titleCase(file.replace(/\.[^.]+$/,'')),ratio:known?.ratio||1.5,place:known?.place||"",caption:known?.caption||"",stock:false,file});
  }
  const originals=[...groups].sort(([a],[b])=>a==='switzerland'?-1:b==='switzerland'?1:sortName(a,b)).map(([loc,albums])=>{
