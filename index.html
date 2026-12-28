@@ -158,7 +158,7 @@ const swissPhotos=[
 ];
 const germanyPhotos=[
   {
-    "src": "photos/germany/between-castles-and-cathedrals/01-neuschwanstein-castle.jpg",
+    "src": "photos/germany/between-castles-and-cathedrals/IMG_1590.JPG",
     "title": "A kingdom above the trees",
     "ratio": 1.3333333333333333,
     "stock": false,
@@ -166,7 +166,7 @@ const germanyPhotos=[
     "caption": "Pale towers rise above the forests of Bavaria."
   },
   {
-    "src": "photos/germany/between-castles-and-cathedrals/02-alpsee-overlook.jpg",
+    "src": "photos/germany/between-castles-and-cathedrals/IMG_1581.JPG",
     "title": "Where the Alps begin",
     "ratio": 1.3333333333333333,
     "stock": false,
@@ -199,6 +199,7 @@ function buildLocations(entries){
  const groups=new Map();
  for(const e of entries){
   if(e.type!=='blob'||typeof e.path!=='string')continue;
+  if(e.path==='photos/germany/between-castles-and-cathedrals/01-neuschwanstein-castle.jpg'||e.path==='photos/germany/between-castles-and-cathedrals/02-alpsee-overlook.jpg')continue;
   const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
   if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
   const [,loc,album,file]=m;
@@ -238,7 +239,7 @@ function buildLocations(entries){
  const order=['switzerland','germany'];
  return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?3:2;return rank(a)-rank(b);});
 }
-const cacheKey='raymond-photography-tree-v3';
+const cacheKey='raymond-photography-tree-v4';
 let pendingLocations=null;
 function applyLocations(next){
  if(JSON.stringify(next)===JSON.stringify(locations))return;
