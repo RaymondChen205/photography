@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="portfolio-version" content="6.0"><meta name="theme-color" content="#10110f"><meta name="description" content="Raymond Chen — a photography portfolio, organized by place.">
+<meta name="portfolio-version" content="7.0"><meta name="theme-color" content="#10110f"><meta name="description" content="Raymond Chen — a photography portfolio, organized by place.">
 <title>Raymond Chen — Photography</title>
 <style>
 :root{--bg:#10110f;--paper:#eae8e0;--muted:#a5a69e;--line:#ffffff23;--accent:#d9c7a3;--pad:clamp(22px,6vw,100px)}
@@ -182,9 +182,88 @@ const germanyPhotos=[
     "caption": "The Gothic Revival towers of the New Town Hall reach into a clear summer sky."
   }
 ];
+const parisPhotos=[
+  {
+    "src": "photos/france/paris/03-effel-tower.jpg",
+    "title": "Above the city",
+    "ratio": 0.7497,
+    "stock": false,
+    "place": "Eiffel Tower · Paris, France",
+    "caption": "The iron silhouette rises beneath a restless sky."
+  },
+  {
+    "src": "photos/france/paris/IMG_2042.jpeg",
+    "title": "Arc de Triomphe",
+    "ratio": 0.75,
+    "stock": false,
+    "place": "Place Charles de Gaulle · Paris, France",
+    "caption": "A monument illuminated against the night."
+  },
+  {
+    "src": "photos/france/paris/IMG_2062.jpeg",
+    "title": "After the storm",
+    "ratio": 1.3333,
+    "stock": false,
+    "place": "Paris, France",
+    "caption": "Sunlight returns to the streets beneath a passing sky."
+  },
+  {
+    "src": "photos/france/paris/IMG_2070.jpeg",
+    "title": "Louvre at golden hour",
+    "ratio": 1.3333,
+    "stock": false,
+    "place": "Louvre · Paris, France",
+    "caption": "The last light settles over the historic palace."
+  }
+];
+const reimsPhotos=[
+  {
+    "src": "photos/france/reims/IMG_1940.jpeg",
+    "title": "A monument to time",
+    "ratio": 0.75,
+    "stock": false,
+    "place": "Cathédrale Notre-Dame de Reims · Reims, France",
+    "caption": "Gothic towers and intricate stonework reach toward the sky."
+  },
+  {
+    "src": "photos/france/reims/IMG_1946.jpeg",
+    "title": "Carved in eternity",
+    "ratio": 1.3333,
+    "stock": false,
+    "place": "Cathédrale Notre-Dame de Reims · Reims, France",
+    "caption": "Figures and delicate stone carvings bear the marks of centuries."
+  },
+  {
+    "src": "photos/france/reims/shared1.jpeg",
+    "title": "Beneath vaulted heavens",
+    "ratio": 0.5632,
+    "stock": false,
+    "place": "Cathédrale Notre-Dame de Reims · Reims, France",
+    "caption": "Ribbed vaults draw the eye upward into the cathedral."
+  }
+];
+const versaillesPhotos=[
+  {
+    "src": "photos/france/versailles/IMG_1370.jpeg",
+    "title": "Gilded grandeur",
+    "ratio": 0.8288,
+    "stock": false,
+    "place": "Palace of Versailles · Versailles, France",
+    "caption": "Painted ceilings and chandeliers illuminate the splendor of the palace."
+  },
+  {
+    "src": "photos/france/versailles/IMG_1373.jpeg",
+    "title": "Reflections of royalty",
+    "ratio": 1.0917,
+    "stock": false,
+    "place": "Palace of Versailles · Versailles, France",
+    "caption": "Ornate gilding and marble frame a quiet corner of the palace."
+  }
+];
 let locations=[
  {id:"switzerland",name:"Switzerland",region:"Europe · Alps",description:"Turquoise lakes, alpine villages and quiet moments beneath the mountains.",cover:swissPhotos[0],albums:[{id:"between-the-alps",name:"Between the Alps",description:"A photographic journey through Switzerland.",photos:swissPhotos}]},
  {id:"germany",name:"Germany",region:"Europe · Bavaria",description:"Fairytale castles, forested mountains and the enduring architecture of Bavaria.",cover:germanyPhotos[0],albums:[{id:"between-castles-and-cathedrals",name:"Between Castles and Cities",description:"From the foothills of the Alps to the historic heart of Munich.",photos:germanyPhotos}]},
+ {id:"france",name:"France",region:"Europe · France",description:"From the streets of Paris to the Gothic vaults of Reims and the gilded halls of Versailles, a study of light, stone and history.",cover:parisPhotos[3],albums:[{id:"paris",name:"Paris",description:"City streets, enduring monuments and the changing light of the French capital.",photos:parisPhotos},{id:"reims",name:"Reims",description:"A study of Gothic architecture, sculpted stone and vaulted heavens.",photos:reimsPhotos},{id:"versailles",name:"Versailles",description:"Golden ornament, painted ceilings and the quiet details of royal grandeur.",photos:versaillesPhotos}]},
  {id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]},
  {id:'iceland',name:'Iceland',region:'Europe · North Atlantic',description:'A landscape shaped by water, fire and time.',cover:photos.falls,albums:[{id:'waterfalls',name:'Waterfalls',description:'The movement of water.',photos:[photos.falls]},{id:'highlands',name:'Volcanic landscapes',description:'Textures of a wild landscape.',photos:[photos.highlands]}]},
  {id:'japan',name:'Japan',region:'Asia · East Pacific',description:'Between quiet details and the rhythm of city life.',cover:photos.tokyo,albums:[{id:'streets',name:'Tokyo streets',description:'Everyday moments in the city.',photos:[photos.tokyo]},{id:'night',name:'After dark',description:'The city in a different light.',photos:[photos.shibuya]}]},
@@ -199,8 +278,7 @@ function buildLocations(entries){
  const groups=new Map();
  for(const e of entries){
   if(e.type!=='blob'||typeof e.path!=='string')continue;
-  // Germany is curated explicitly; never append duplicates or legacy filenames.
-  if(/^photos\/germany\//i.test(e.path))continue;
+  if(/^photos\/(germany|france)\//i.test(e.path))continue;
   const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
   if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
   const [,loc,album,file]=m;
@@ -214,15 +292,15 @@ function buildLocations(entries){
   const meta=fallbackLocations.find(l=>l.id===encodeURIComponent(loc));
   const list=[...albums].sort(([a],[b])=>sortName(a,b)).map(([name,images])=>{
    const id=encodeURIComponent(name), prior=meta?.albums.find(a=>a.id===id);
-   images.sort((a,b)=>sortName(a.file,b.file));
+   images.sort((a,b)=>{
+    return sortName(a.file,b.file);
+   });
    return {id,name:prior?.name||titleCase(name),description:prior?.description||'A collection of photographs.',photos:images};
   });
   return {id:encodeURIComponent(loc),name:meta?.name||titleCase(loc),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
  });
  // Preserve explicitly configured collections if a cached or incomplete tree omits them.
  const merged=[...originals];
- // Match the actual case/extension reported by GitHub, but retain the exact
- // three curated slots, titles, locations, captions and cover.
  const germany=fallbackLocations.find(l=>l.id==='germany');
  const curated=germanyPhotos.map(p=>{
   const stem=p.src.replace(/\.[^.]+$/,'').toLowerCase();
@@ -231,8 +309,10 @@ function buildLocations(entries){
   return {...p,src:match?match.path.split('/').map(encodeURIComponent).join('/'):p.src};
  });
  merged.push({...germany,cover:curated[0],albums:[{...germany.albums[0],photos:curated}]});
+ // France is intentionally a fixed nine-image collection in three albums.
+ merged.push(fallbackLocations.find(l=>l.id==='france'));
  for(const l of fallbackLocations){
-  if(l.id==='germany')continue;
+  if(l.id==='germany'||l.id==='france')continue;
   const found=merged.find(o=>o.id===l.id);
   if(!found){merged.push(l);continue;}
   if(l.cover.stock)continue;
@@ -245,10 +325,10 @@ function buildLocations(entries){
   }
   found.cover=found.albums.find(a=>a.id===l.albums[0].id)?.photos[0]||found.cover;
  }
- const order=['switzerland','germany'];
- return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?3:2;return rank(a)-rank(b);});
+ const order=['switzerland','germany','france'];
+ return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?4:3;return rank(a)-rank(b);});
 }
-const cacheKey='raymond-photography-tree-v5';
+const cacheKey='raymond-photography-tree-v7';
 let pendingLocations=null;
 function applyLocations(next){
  if(JSON.stringify(next)===JSON.stringify(locations))return;
