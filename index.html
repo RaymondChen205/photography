@@ -203,7 +203,7 @@ const eiffelBackup="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQCA
 let eiffelUseBackup=false;
 const parisPhotos=[
   {
-    "src": "photos/france/paris/03-effel-tower.jpg",
+    "src": "photos/france/paris/03-eiffel-tower.jpg",
     "title": "Above the city",
     "focus": "top",
     "ratio": 0.7497,
@@ -397,7 +397,7 @@ let observer,activePhotos=[],activeIndex=0,lastFocus=null,homeMode=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touchScreen=matchMedia('(pointer:coarse)');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function imageUrl(p,w=1400){if(p.src==='photos/france/paris/03-effel-tower.jpg'&&eiffelUseBackup)return eiffelBackup;return p.src.startsWith('https://images.unsplash.com/')?p.src+'?auto=format&fit=max&w='+w+'&q=90':p.src}
+function imageUrl(p,w=1400){if(p.src==='photos/france/paris/03-eiffel-tower.jpg'&&eiffelUseBackup)return eiffelBackup;return p.src.startsWith('https://images.unsplash.com/')?p.src+'?auto=format&fit=max&w='+w+'&q=90':p.src}
 function img(p,w=1400,eager=false){return `<img src="${esc(imageUrl(p,w))}" alt="${esc(p.title)}" ${p.focus==='top'?'data-focus="top"':''} ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`}
 function credits(p){return p.stock?`Stock preview · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)} / Unsplash</a>`:''}
 function count(l){return l.albums.reduce((n,a)=>n+a.photos.length,0)}
@@ -435,7 +435,7 @@ menu.onclick=()=>{let open=navlinks.classList.toggle('open');menu.setAttribute('
 document.addEventListener('error',e=>{
  const im=e.target;if(im.tagName!=='IMG')return;
  const path=im.getAttribute('src')||'';
- if(path==='photos/france/paris/03-effel-tower.jpg'){eiffelUseBackup=true;im.src=eiffelBackup;return;}
+ if(path==='photos/france/paris/03-eiffel-tower.jpg'){eiffelUseBackup=true;im.src=eiffelBackup;return;}
  const m=path.match(/^(photos\/germany\/between-castles-and-cathedrals\/)(IMG_(?:1590|1581))\.jpe?g(?:\?.*)?$/i);
  if(m){
   const candidates=[...new Set(['JPG','jpg','JPEG','jpeg'].flatMap(ext=>[m[1]+m[2].toUpperCase()+'.'+ext,m[1]+m[2].toLowerCase()+'.'+ext]))];
