@@ -220,9 +220,25 @@ function buildLocations(entries){
   });
   return {id:encodeURIComponent(loc),name:meta?.name||titleCase(loc),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
  });
- return [...originals,...stockLocations.filter(l=>!originals.some(o=>o.id===l.id))];
+ // Preserve explicitly configured collections if a cached or incomplete tree omits them.
+ const merged=[...originals];
+ for(const l of fallbackLocations){
+  const found=merged.find(o=>o.id===l.id);
+  if(!found){merged.push(l);continue;}
+  if(l.cover.stock)continue;
+  for(const a of l.albums){
+   const existing=found.albums.find(b=>b.id===a.id);
+   if(!existing){found.albums.push(a);continue;}
+   // Keep configured photo order and captions; append newly discovered photographs.
+   const bySrc=new Map(existing.photos.map(p=>[p.src,p]));
+   existing.photos=[...a.photos.map(p=>bySrc.get(p.src)||p),...existing.photos.filter(p=>!a.photos.some(q=>q.src===p.src))];
+  }
+  found.cover=found.albums.find(a=>a.id===l.albums[0].id)?.photos[0]||found.cover;
+ }
+ const order=['switzerland','germany'];
+ return merged.sort((a,b)=>{const rank=l=>order.includes(l.id)?order.indexOf(l.id):l.cover.stock?3:2;return rank(a)-rank(b);});
 }
-const cacheKey='raymond-photography-tree-v2';
+const cacheKey='raymond-photography-tree-v3';
 let pendingLocations=null;
 function applyLocations(next){
  if(JSON.stringify(next)===JSON.stringify(locations))return;
