@@ -472,7 +472,7 @@ function buildLocations(entries){
    images.sort((a,b)=>sortName(a.file,b.file));
    return {id,name:prior?.name||titleCase(name),description:prior?.description||'A collection of photographs.',photos:images};
   });
-  return {id:encodeURIComponent(loc),name:meta?.name||titleCase(loc),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
+  return {id:encodeURIComponent(loc),name:loc.toLowerCase()==='national-parks'?'American Wilderness':(meta?.name||titleCase(loc)),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
  });
  // Preserve explicitly configured collections if a cached or incomplete tree omits them.
  const merged=[...originals];
