@@ -1,0 +1,52 @@
+name: Convert Canada HEIC photographs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image decoder
+        run: python -m pip install pillow pillow-heif
+      - name: Create full-resolution JPEG copies
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          from pillow_heif import register_heif_opener
+          register_heif_opener()
+          folder = Path('photos/canada')
+          names = ['IMG_4976', 'IMG_5054', 'IMG_5223', 'IMG_5230', 'IMG_5286', 'IMG_5371', 'IMG_5428', 'IMG_8059']
+          for name in names:
+              source = folder / (name + '.heic')
+              target = folder / (name + '.jpg')
+              if target.exists():
+                  with Image.open(target) as existing:
+                      existing.verify()
+                  continue
+              with Image.open(source) as original:
+                  image = ImageOps.exif_transpose(original)
+                  options = {'quality': 96, 'subsampling': 0, 'optimize': True}
+                  if image.info.get('icc_profile'):
+                      options['icc_profile'] = image.info['icc_profile']
+                  image.convert('RGB').save(target, 'JPEG', **options)
+              with Image.open(target) as check:
+                  check.verify()
+              print(target)
+          PY
+      - name: Commit JPEG copies without changing originals
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- photos/canada/IMG_4976.jpg photos/canada/IMG_5054.jpg photos/canada/IMG_5223.jpg photos/canada/IMG_5230.jpg photos/canada/IMG_5286.jpg photos/canada/IMG_5371.jpg photos/canada/IMG_5428.jpg photos/canada/IMG_8059.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add browser-compatible Canada photo copies'
+            git push origin HEAD:main
+          fi
