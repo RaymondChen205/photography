@@ -158,13 +158,27 @@ html.viewer-open,html.viewer-open body{overflow:hidden;overscroll-behavior:none}
 @media(max-width:750px){.uk-intro{grid-template-columns:1fr;gap:12px}.uk-grid.photo-grid{display:block}.uk-grid .photo:nth-child(n){margin:0 0 42px}.uk-page .chapter-heading{font-size:clamp(44px,11vw,85px)}}
 @media(prefers-reduced-motion:reduce){.uk-grid .photo.reveal.pending .image-wrap{clip-path:none}}
 
+
+/* New York: street contact sheet and nocturnal editorial sequence. */
+.hero-image img{object-position:50% 48%}
+.ny-page{--ny-accent:#b9a17c}.ny-night{background:#0d1016;--ny-accent:#e0b473}.ny-street{background:#171816;--ny-accent:#c6b27c}
+.ny-intro{display:grid;grid-template-columns:1.4fr .6fr;gap:35px;align-items:end;padding:clamp(35px,7vw,95px) 0}.ny-intro h2{font:400 clamp(48px,8vw,120px)/.97 Georgia,serif;letter-spacing:-.06em;margin:15px 0}.ny-intro h2 em{color:var(--ny-accent)}.ny-intro p{color:var(--muted);max-width:35ch;line-height:1.8}
+.ny-grid.photo-grid{columns:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(30px,6vw,100px) clamp(15px,3vw,48px);align-items:start}.ny-grid .photo:nth-child(n){display:block;width:100%;margin:0;background:transparent;border-radius:0;grid-column:span 6;min-width:0}.ny-grid .photo .image-wrap{aspect-ratio:auto;clip-path:inset(0);transition:clip-path 1s var(--ease)}.ny-grid .photo .image-wrap img{height:auto;width:100%;object-fit:contain;animation:none;transform:none;transition:transform .7s var(--ease)}.ny-grid .photo .image-wrap:after{background:none}.ny-grid .photo-label{background:transparent;padding:18px 0;border-bottom:1px solid var(--line)}.ny-grid .photo-copy small{color:var(--ny-accent)}.ny-grid .photo.reveal.pending .image-wrap{clip-path:inset(0 0 100% 0)}
+.ny-street .ny-grid .photo:nth-child(1){grid-column:1/7}.ny-street .ny-grid .photo:nth-child(2){grid-column:8/13;margin-top:clamp(35px,10vw,145px)}.ny-street .ny-grid .photo:nth-child(3){grid-column:2/6}.ny-street .ny-grid .photo:nth-child(4){grid-column:7/13;margin-top:clamp(25px,6vw,85px)}
+.ny-night .ny-grid .photo:nth-child(1){grid-column:1/13}.ny-night .ny-grid .photo:nth-child(2){grid-column:2/7}.ny-night .ny-grid .photo:nth-child(3){grid-column:8/12;margin-top:clamp(35px,9vw,135px)}.ny-night .ny-grid .photo:nth-child(4){grid-column:2/12}.ny-night .ny-grid .photo:nth-child(5){grid-column:1/7}.ny-night .ny-grid .photo:nth-child(6){grid-column:8/12;margin-top:clamp(30px,9vw,120px)}.ny-night .ny-grid .photo:nth-child(7){grid-column:4/10}
+.ny-other{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,75px);align-items:center;margin-top:clamp(65px,12vw,170px);border-top:1px solid var(--line);padding:35px 0}.ny-other .image-wrap{aspect-ratio:1.6}.ny-other h2{font:400 clamp(30px,5vw,72px)/1 Georgia,serif;letter-spacing:-.045em;margin:15px 0}.ny-other div>span:last-child{font-size:12px;color:var(--muted)}
+@media(min-width:900px){.ny-street .chapter-image{inset:0 0 0 40%;transform:none}.ny-street .chapter-image img{object-position:center 56%;object-fit:contain;background:#171816}.ny-street .chapter-hero:after{background:linear-gradient(90deg,#171816 0%,#171816ed 29%,#17181620 67%,transparent),linear-gradient(0deg,#171816bd,transparent 62%)}}
+@media(hover:hover) and (pointer:fine){.ny-grid .photo.reveal.visible:hover .image-wrap img{transform:scale(1.025)}.ny-other:hover .image-wrap img{transform:scale(1.035)}}
+@media(max-width:750px){.ny-intro{grid-template-columns:1fr;gap:10px}.ny-grid.photo-grid{display:flex;flex-direction:column;gap:38px}.ny-grid .photo:nth-child(n){margin:0;width:100%}.ny-other{grid-template-columns:1fr}.ny-grid .photo.reveal.pending .image-wrap{clip-path:none}}
+@media(prefers-reduced-motion:reduce){.ny-grid .photo.reveal.pending .image-wrap{clip-path:none}}
+
 </style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav"><a class="brand" href="#home" aria-label="Raymond Chen photography home">RAYMOND CHEN<small>PHOTOGRAPHY</small></a><div class="nav-tools"><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#collections">Locations</a><a href="#about">About</a></nav><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button></div></header>
 <main id="app"></main>
-<footer class="footer"><span>© <span id="year"></span> Raymond Chen · Website portfolio</span><span>Stock previews from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> · <a href="#home">Back to top <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4 M6 10l6-6 6 6"/></svg></a></span></footer>
+<footer class="footer"><span>© <span id="year"></span> Raymond Chen · Website portfolio</span><span>Original photography · <a href="#home">Back to top <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4 M6 10l6-6 6 6"/></svg></a></span></footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><div class="lightbox-top"><span id="photoCount"></span><button type="button" id="close" aria-label="Close viewer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button class="prev" id="prev" aria-label="Previous photo"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><img id="largePhoto" alt=""><button class="next" id="next" aria-label="Next photo"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button><div class="lightbox-caption" id="photoCaption"></div></div>
 <script>
 // EDIT YOUR PHOTOGRAPHY COLLECTIONS HERE.
@@ -175,9 +189,7 @@ const stock=(id,title,credit,source,ratio=1.5)=>({src:'https://images.unsplash.c
 const photos={
  kauai:stock('photo-1531226208074-94fb5a1bb26c','Nā Pali Coast','J dG','dhsMqSP0o_s',1.5),
  oahu:stock('photo-1772143198365-f3eb466da06c','Diamond Head at dawn','Raelle Cameron','99ZmRjSnLgE',1.5),
- koko:stock('photo-1621024828756-8ca186f15daa','Koko Head','john ko','GuWOOf1HvH0',1.5),
- nyc:stock('photo-1777010557816-d7c9ac1fad2e','Lower Manhattan','Val Vesa','7ASfBBM3cMg',1.6),
- sunset:stock('photo-1777107678155-54879269e983','New York at sunset','Val Vesa','_qKspjzqC3g',.78)
+ koko:stock('photo-1621024828756-8ca186f15daa','Koko Head','john ko','GuWOOf1HvH0',1.5)
 };
 const swissPhotos=[
   {
@@ -455,14 +467,111 @@ const ukPhotos=[
   }
 ];
 const ukLocation={id:"united-kingdom",name:"United Kingdom",region:"Europe · London",description:"Historic landmarks, passing buses and everyday moments beneath London’s changing skies.",cover:ukPhotos[0],albums:[{id:"under-london-skies",name:"Under London Skies",description:"A photographic walk through London.",photos:ukPhotos}]};
+const nyStreets=[
+  {
+    "src": "photos/new-york/between-the-streets/DSC_6138.JPG",
+    "title": "Along 42nd Street",
+    "place": "Times Square, Manhattan",
+    "caption": "Pedestrians walk down the middle of 42nd Street, between the theatres and marquees.",
+    "ratio": 0.66748046875,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/between-the-streets/IMG_4278.JPG",
+    "title": "Above the streets",
+    "place": "Queens, New York",
+    "caption": "Elevated subway tracks curve between buildings.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/between-the-streets/IMG_4273.jpg",
+    "title": "Parallel lines",
+    "place": "New York City",
+    "caption": "Tracks and trains fill the rail yard.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/between-the-streets/IMG_4286.JPG",
+    "title": "Beneath the bridge",
+    "place": "Brooklyn, New York",
+    "caption": "The stone arches of the Brooklyn Bridge meet the modern city.",
+    "ratio": 0.75,
+    "stock": false
+  }
+];
+const nyNight=[
+  {
+    "src": "photos/new-york/after-dark/IMG_1635.jpg",
+    "title": "Manhattan after dark",
+    "place": "Brooklyn Bridge, New York",
+    "caption": "The illuminated Lower Manhattan skyline seen from the bridge.",
+    "ratio": 1.3333333333333333,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/after-dark/IMG_1566.jpg",
+    "title": "Stone and steel",
+    "place": "Brooklyn Bridge, New York",
+    "caption": "Suspension cables converge above the illuminated Gothic arches.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/after-dark/IMG_1651.jpg",
+    "title": "Welcome",
+    "place": "Brooklyn, New York",
+    "caption": "A red neon sign glows between the bridge cables.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/after-dark/IMG_1570.JPG",
+    "title": "Across the East River",
+    "place": "Brooklyn Bridge, New York",
+    "caption": "The Manhattan Bridge appears through a web of suspension cables.",
+    "ratio": 1.3333333333333333,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/after-dark/IMG_1547.JPG",
+    "title": "The Flatiron Building",
+    "place": "Flatiron District, Manhattan",
+    "caption": "The narrow façade is outlined in warm light.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/after-dark/IMG_1544.JPG",
+    "title": "The Fifth Avenue clock",
+    "place": "Flatiron District, Manhattan",
+    "caption": "A gilded street clock stands amid the evening traffic.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/new-york/after-dark/IMG_4679.JPG",
+    "title": "Lights on the river",
+    "place": "DUMBO, Brooklyn",
+    "caption": "The skyline and bridge lights reflect across the East River.",
+    "ratio": 0.75,
+    "stock": false
+  }
+];
+const newYorkLocation={id:'new-york',name:'New York',region:'United States · East Coast',description:'Street life, elevated tracks and the city illuminated after sunset.',cover:nyNight[0],albums:[{id:'between-the-streets',name:'Between the Streets',description:'A closer look at the streets, bridges and railways that carry the city.',photos:nyStreets},{id:'after-dark',name:'After Dark',description:'From the lights of Manhattan to the quiet of the East River.',photos:nyNight}]};
+// Set to false when the Hawaii collection is ready to publish.
+const HIDE_HAWAII=true;
+const hawaiiLocation={id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]};
+const homeCover=swissPhotos[0];
 let locations=[
  {id:"switzerland",name:"Switzerland",region:"Europe · Alps",description:"Turquoise lakes, alpine villages and quiet moments beneath the mountains.",cover:swissPhotos[0],albums:[{id:"between-the-alps",name:"Between the Alps",description:"A photographic journey through Switzerland.",photos:swissPhotos}]},
  {id:"germany",name:"Germany",region:"Europe · Bavaria",description:"Fairytale castles, forested mountains and the enduring architecture of Bavaria.",cover:germanyPhotos[0],albums:[{id:"between-castles-and-cathedrals",name:"Between Castles and Cities",description:"From the foothills of the Alps to the historic heart of Munich.",photos:germanyPhotos}]},
  {id:"netherlands",name:"Netherlands",region:"Europe",description:"Canals, windmills and architecture across the Netherlands.",cover:netherlandsPhotos[0],albums:[{id:"between-wind-and-water",name:"Between Wind and Water",description:"From Amsterdam to the windmills of Zaanse Schans and the architecture of Rotterdam.",photos:netherlandsPhotos}]},
  canadaLocation,
  ukLocation,
- {id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]},
- {id:'new-york',name:'New York',region:'United States · East Coast',description:'An ever-changing skyline and the energy of the city.',cover:photos.nyc,albums:[{id:'architecture',name:'Cityscapes',description:'The architecture of Manhattan.',photos:[photos.nyc]},{id:'golden-hour',name:'Golden hour',description:'The last light over the skyline.',photos:[photos.sunset]}]}
+ newYorkLocation,
+ ...(!HIDE_HAWAII?[hawaiiLocation]:[])
 ];
 // Five curated flat-folder collections; other collections retain automatic nested-album discovery.
 const fallbackLocations=locations.slice();
@@ -716,7 +825,8 @@ function buildLocations(entries){
  for(const e of entries){
   if(e.type!=='blob'||typeof e.path!=='string')continue;
   // Flat-folder collections are curated explicitly; ignore stale nested paths and duplicate filenames.
-  if(/^photos\/(germany|canada|netherlands|switzerland|united-kingdom|iceland|japan)\//i.test(e.path))continue;
+  if(/^photos\/(germany|canada|netherlands|switzerland|united-kingdom|new-york|iceland|japan)\//i.test(e.path))continue;
+  if(HIDE_HAWAII&&/^photos\/hawaii\//i.test(e.path))continue;
   const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
   if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
   const [,loc,album,file]=m;
@@ -739,7 +849,7 @@ function buildLocations(entries){
  const merged=[...originals];
  // These five collections use exact, curated paths and order regardless of cached tree contents.
  for(const l of fallbackLocations){
-  if(['switzerland','germany','netherlands','canada','united-kingdom'].includes(l.id)){merged.push(l);continue;}
+  if(['switzerland','germany','netherlands','canada','united-kingdom','new-york'].includes(l.id)){merged.push(l);continue;}
   const found=merged.find(o=>o.id===l.id);
   if(!found){merged.push(l);continue;}
   if(l.cover.stock)continue;
@@ -789,11 +899,11 @@ async function syncGalleries(){
   try{localStorage.setItem(cacheKey,JSON.stringify({entries}));}catch(e){}
  }catch(e){console.warn('Using saved or starter galleries:',e);}
 }
-function archiveNote(){return locations.some(l=>!l.cover.stock)?'Original photographs by Raymond Chen. Destinations marked Stock preview contain placeholder images.':'Portfolio in development. Current photographs are stock previews.';}
+function archiveNote(){return locations.some(l=>l.cover.stock)?'Original photographs by Raymond Chen. Destinations marked Stock preview contain placeholder images.':'All photographs by Raymond Chen.';}
 function featureHTML(){
  const l=locations.find(l=>l.id==='switzerland'&&!l.cover.stock)||locations.find(l=>!l.cover.stock)||locations[0];
- const a=l.albums[0];const title=a.name.split(' ');const first=title.length>1?title.shift():'';const rest=title.join(' ');
- return `<section class="feature">${img(a.photos[0],2200)}<div class="feature-content reveal"><span class="eyebrow">Featured collection / ${esc(l.name)}</span><h2>${first?esc(first)+'<br>':''}<em>${esc(rest)}.</em></h2><p>${esc(l.description)}</p><a class="editorial-link" href="#location/${l.id}/${a.id}">Explore the collection <span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></div><span class="feature-credit">${a.photos[0].stock?credits(a.photos[0]):'Photograph by Raymond Chen'}</span></section>`;
+ const a=l.albums[0];const featurePhoto=a.photos.find(p=>p.src!==homeCover.src)||a.photos[0];const title=a.name.split(' ');const first=title.length>1?title.shift():'';const rest=title.join(' ');
+ return `<section class="feature">${img(featurePhoto,2200)}<div class="feature-content reveal"><span class="eyebrow">Featured collection / ${esc(l.name)}</span><h2>${first?esc(first)+'<br>':''}<em>${esc(rest)}.</em></h2><p>${esc(l.description)}</p><a class="editorial-link" href="#location/${l.id}/${a.id}">Explore the collection <span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></div><span class="feature-credit">${featurePhoto.stock?credits(featurePhoto):'Photograph by Raymond Chen'}</span></section>`;
 }
 // End of gallery data.
 const app=document.querySelector('#app'),nav=document.querySelector('#nav'),menu=document.querySelector('#menu'),navlinks=document.querySelector('#navlinks'),lb=document.querySelector('#lightbox');
@@ -806,7 +916,7 @@ function img(p,w=1400,eager=false){return `<img src="${esc(imageUrl(p,w))}" alt=
 function credits(p){return p.stock?`Stock preview · <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)} / Unsplash</a>`:''}
 function count(l){return l.albums.reduce((n,a)=>n+a.photos.length,0)}
 function card(l,i){return `<a class="location-card reveal" href="#location/${l.id}"><div class="image-wrap">${img(l.cover)}<span class="index-number">${String(i+1).padStart(2,'0')}</span><span class="image-overlay"><span>Explore destination</span><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></span></div><div class="card-meta"><div><h3>${esc(l.name)}</h3><p>${esc(l.region)} · ${l.albums.length} ${['france','canada'].includes(l.id.toLowerCase())?(l.albums.length===1?"location":"locations"):(l.albums.length===1?"album":"albums")}${l.cover.stock?" · Stock preview":""}</p></div><span class="arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></a>`}
-function renderHome(){homeMode=true;nav.classList.remove('inner','chapter-nav');app.innerHTML=`<section class="hero" id="home"><div class="hero-image">${img(photos.kauai,2400,true)}</div><div class="hero-content"><span class="eyebrow">A photographic journal</span><h1><span class="title-line"><span>A world</span></span><span class="title-line"><span><em>worth seeing.</em></span></span></h1><p>Landscapes, city lights and the places in between. A collection of moments, organized by where they belong.</p></div><div class="hero-side" aria-hidden="true"><span>From the archive</span><b>Hawaiʻi</b><span>Pacific Ocean / 01</span></div><div class="hero-bottom"><a class="scroll-link" href="#collections"><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16 M6 14l6 6 6-6"/></svg></span> Explore collections</a><span class="hero-credit">Nā Pali Coast · ${credits(photos.kauai)}</span></div></section><div class="archive-band"><div class="band-copy"><span>01 /</span> A collection of places</div><div class="metric"><strong>${String(locations.length).padStart(2,'0')}</strong><small>Destinations</small></div><div class="metric"><strong>${String(locations.reduce((n,l)=>n+l.albums.length,0)).padStart(2,'0')}</strong><small>Albums</small></div></div><section class="section" id="collections"><div class="section-head reveal"><div><span class="eyebrow">The archive / 01</span><h2>Explore by place.</h2></div><p class="section-desc">Choose a destination to discover its albums. Every place has a story of its own.</p></div><div class="location-grid">${locations.map(card).join('')}</div><p class="stock-note">${archiveNote()}</p></section>${featureHTML()}<section class="about" id="about"><div class="reveal"><span class="eyebrow">Behind the lens / 02</span><h2>Raymond<br>Chen.</h2><span class="about-line"></span></div><div class="reveal"><p>A photography portfolio for travel, landscapes, aerial perspectives and the night sky.</p><p>This archive will grow as new places are explored and new photographs are added.</p></div></section>`;}
+function renderHome(){homeMode=true;nav.classList.remove('inner','chapter-nav');app.innerHTML=`<section class="hero" id="home"><div class="hero-image">${img(homeCover,2400,true)}</div><div class="hero-content"><span class="eyebrow">A photographic journal</span><h1><span class="title-line"><span>A world</span></span><span class="title-line"><span><em>worth seeing.</em></span></span></h1><p>Landscapes, city lights and the places in between. A collection of moments, organized by where they belong.</p></div><div class="hero-side" aria-hidden="true"><span>From the archive</span><b>Switzerland</b><span>Lake Brienz / 01</span></div><div class="hero-bottom"><a class="scroll-link" href="#collections"><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16 M6 14l6 6 6-6"/></svg></span> Explore collections</a><span class="hero-credit">Iseltwald, Switzerland · Photograph by Raymond Chen</span></div></section><div class="archive-band"><div class="band-copy"><span>01 /</span> A collection of places</div><div class="metric"><strong>${String(locations.length).padStart(2,'0')}</strong><small>Destinations</small></div><div class="metric"><strong>${String(locations.reduce((n,l)=>n+l.albums.length,0)).padStart(2,'0')}</strong><small>Albums</small></div></div><section class="section" id="collections"><div class="section-head reveal"><div><span class="eyebrow">The archive / 01</span><h2>Explore by place.</h2></div><p class="section-desc">Choose a destination to discover its albums. Every place has a story of its own.</p></div><div class="location-grid">${locations.map(card).join('')}</div><p class="stock-note">${archiveNote()}</p></section>${featureHTML()}<section class="about" id="about"><div class="reveal"><span class="eyebrow">Behind the lens / 02</span><h2>Raymond<br>Chen.</h2><span class="about-line"></span></div><div class="reveal"><p>A photography portfolio for travel, landscapes, aerial perspectives and the night sky.</p><p>This archive will grow as new places are explored and new photographs are added.</p></div></section>`;}
 function chapterHero(l,a){
  const cover=a?a.photos[0]:l.cover, heading=a&&l.albums.length>1?a.name:l.name, desc=a&&l.albums.length>1?a.description:l.description;
  const place=cover.place||l.name;
@@ -862,7 +972,15 @@ function updateFranceScroll(){
 }
 
 function renderLocation(l){if(l.id==='united-kingdom'){renderUK(l);return;}if(l.id==='canada'){renderCanada(l);return;}if(l.id.toLowerCase()==='france'){renderFrance(l);return;}if(l.albums.length===1){renderAlbum(l,l.albums[0]);return;}homeMode=false;nav.classList.add('inner','chapter-nav');app.innerHTML=`<article class="chapter-page">${chapterHero(l)}${chapterBand(l)}<section class="chapter-body" id="chapter-albums"><div class="chapter-intro reveal"><div><span class="eyebrow">The collections</span><h2>Explore the albums.</h2></div><p>${esc(l.description)}</p></div><div class="album-grid">${l.albums.map(a=>`<a class="album-card reveal" href="#location/${l.id}/${a.id}"><div class="image-wrap">${img(a.photos[0])}<span class="image-overlay"><span>View album</span><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></span></div><div class="card-meta"><div><h3>${esc(a.name)}</h3><p>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'}</p></div><span class="arrow"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></a>`).join('')}</div>${chapterEnd(l)}</section></article>`;wireChapter();}
-function renderAlbum(l,a){homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos;app.innerHTML=`<article class="chapter-page">${chapterHero(l,a)}${chapterBand(l,a)}<section class="chapter-body" id="gallery"><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic series / ${String(l.albums.indexOf(a)+1).padStart(2,'0')}</span><h2>${esc(a.name)}.</h2></div><p>${esc(a.description)}<br> Select a photograph to view it in full.</p></div><div class="photo-grid editorial-grid">${a.photos.map((p,i)=>`<button class="photo reveal" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place||l.name)}${p.stock?' · Stock preview':''}</small><strong>${esc(p.title)}</strong>${p.caption?`<em>${esc(p.caption)}</em>`:''}</div><span class="photo-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></button>`).join('')}</div>${a.photos.some(p=>p.stock)?'<p class="stock-note">Stock previews. Select a photograph to see its credit and source.</p>':''}${l.albums.length>1?`<div class="album-controls"><a class="next-link" href="#location/${l.id}"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All ${esc(l.name)} albums</a></div>`:''}${chapterEnd(l)}</section></article>`;wireChapter();}
+function renderNewYorkAlbum(l,a){
+ homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos;
+ const night=a.id==='after-dark';const other=l.albums.find(x=>x.id!==a.id);
+ const arrow='<svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg>';
+ const cards=a.photos.map((p,i)=>`<button class="photo reveal" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place)}</small><strong>${esc(p.title)}</strong><em>${esc(p.caption)}</em></div><span class="photo-arrow" aria-hidden="true">${arrow}</span></div></button>`).join('');
+ app.innerHTML=`<article class="chapter-page ny-page ${night?'ny-night':'ny-street'}">${chapterHero(l,a)}${chapterBand(l,a)}<section class="chapter-body" id="gallery"><div class="ny-intro reveal"><div><span class="eyebrow">New York / ${night?'02':'01'}</span><h2>${night?'After <em>dark.</em>':'Between the <em>streets.</em>'}</h2></div><p>${esc(a.description)}</p></div><div class="photo-grid ny-grid">${cards}</div><a class="ny-other reveal" href="#location/${l.id}/${other.id}"><div class="image-wrap">${img(other.photos[0],1200)}</div><div><span class="eyebrow">Explore the other album</span><h2>${esc(other.name)}</h2><span>${other.photos.length} photographs ${arrow}</span></div></a>${chapterEnd(l)}</section></article>`;
+ wireChapter();
+}
+function renderAlbum(l,a){if(l.id==='new-york'){renderNewYorkAlbum(l,a);return;}homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos;app.innerHTML=`<article class="chapter-page">${chapterHero(l,a)}${chapterBand(l,a)}<section class="chapter-body" id="gallery"><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic series / ${String(l.albums.indexOf(a)+1).padStart(2,'0')}</span><h2>${esc(a.name)}.</h2></div><p>${esc(a.description)}<br> Select a photograph to view it in full.</p></div><div class="photo-grid editorial-grid">${a.photos.map((p,i)=>`<button class="photo reveal" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place||l.name)}${p.stock?' · Stock preview':''}</small><strong>${esc(p.title)}</strong>${p.caption?`<em>${esc(p.caption)}</em>`:''}</div><span class="photo-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></button>`).join('')}</div>${a.photos.some(p=>p.stock)?'<p class="stock-note">Stock previews. Select a photograph to see its credit and source.</p>':''}${l.albums.length>1?`<div class="album-controls"><a class="next-link" href="#location/${l.id}"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All ${esc(l.name)} albums</a></div>`:''}${chapterEnd(l)}</section></article>`;wireChapter();}
 function watch(){observer?.disconnect();if(reduced||!('IntersectionObserver'in window))return;observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px 0px 0px'});app.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--delay',((i%3)*65)+'ms');if(el.getBoundingClientRect().top>innerHeight*.85 && !el.classList.contains('visible'))el.classList.add('pending');observer.observe(el)});}
 function route(){closePhoto(false);let path=location.hash.slice(1)||'home',parts=path.split('/');if(parts[0]==='location'){let l=locations.find(x=>x.id===parts[1]);let a=l?.albums.find(x=>x.id===parts[2]);if(l){if(l.id==='united-kingdom')renderUK(l);else if(l.id==='canada')renderCanada(l,a?.id);else if(l.id.toLowerCase()==='france')renderFrance(l,a?.id);else if(a)renderAlbum(l,a);else renderLocation(l);window.scrollTo({top:0,behavior:'instant'});}else{renderHome();window.scrollTo({top:0,behavior:'instant'});}}else{if(!homeMode||!app.children.length)renderHome();requestAnimationFrame(()=>{document.getElementById(['home','collections','about'].includes(path)?path:'home')?.scrollIntoView({behavior:reduced?'instant':'smooth'});});}navlinks.classList.remove('open');menu.setAttribute('aria-expanded','false');document.title=parts[0]==='location'?(app.querySelector('h1')?.textContent||'Locations')+' — Raymond Chen':'Raymond Chen — Photography';updateNav();watch();updateScroll();}
 function updateNav(){let current=homeMode?(document.getElementById('about')?.getBoundingClientRect().top<innerHeight*.45?'#about':document.getElementById('collections')?.getBoundingClientRect().top<innerHeight*.5?'#collections':'#home'):'#collections';navlinks.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')===current)));}
