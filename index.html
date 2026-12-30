@@ -131,6 +131,33 @@ html.viewer-open,html.viewer-open body{overflow:hidden;overscroll-behavior:none}
 @media(orientation:landscape) and (max-height:600px) and (pointer:coarse){.canada-rail{top:56px}.canada-section{scroll-margin-top:115px}}
 @media(prefers-reduced-motion:reduce){.canada-grid .photo.reveal.pending,.canada-grid .photo.reveal.pending .image-wrap{opacity:1;transform:none;clip-path:none}.canada-section-head{transform:none!important}}
 
+
+/* France uses the same location rail as Canada, without changing its editorial grid. */
+.france-rail{--canada-accent:var(--accent);background:#10110ff5;justify-content:flex-start;gap:clamp(24px,6vw,90px);margin-bottom:clamp(30px,5vw,70px)}
+.france-section{scroll-margin-top:155px}
+@media(max-width:750px){.france-rail{gap:25px}.france-section{scroll-margin-top:130px}}
+@media(orientation:landscape) and (max-height:600px) and (pointer:coarse){.france-section{scroll-margin-top:115px}}
+/* London: a single editorial sequence, with no location rail. */
+.uk-page{--uk-accent:#bd817b;background:#151412}
+.uk-page .chapter-heading{font-size:clamp(48px,9vw,145px);line-height:.96}
+.uk-page .chapter-image img{object-position:50% 36%}
+.uk-page .chapter-hero:after{background:linear-gradient(0deg,#151412ee 0%,#15141244 45%,transparent 80%),linear-gradient(90deg,#15141244,transparent 80%)}
+.uk-intro{padding:clamp(45px,7vw,100px) 0;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end}
+.uk-intro h2{font:400 clamp(48px,8vw,112px)/.95 Georgia,serif;letter-spacing:-.05em;margin:12px 0;color:var(--paper)}
+.uk-intro p{color:var(--muted);max-width:36ch;line-height:1.7}.uk-intro .eyebrow{color:var(--uk-accent)}
+.uk-grid.photo-grid{columns:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,6vw,90px) clamp(18px,3vw,45px);align-items:start}
+.uk-grid .photo:nth-child(n){width:100%;margin:0;display:block;grid-column:span 6;background:transparent;border:0;border-radius:0;text-align:left}
+.uk-grid .photo:nth-child(1){grid-column:2/8}.uk-grid .photo:nth-child(2){grid-column:9/13;margin-top:clamp(30px,11vw,150px)}
+.uk-grid .photo:nth-child(3){grid-column:2/6}.uk-grid .photo:nth-child(4){grid-column:6/13;margin-top:clamp(20px,8vw,110px)}
+.uk-grid .photo:nth-child(5){grid-column:3/11}.uk-grid .photo:nth-child(6){grid-column:1/6}.uk-grid .photo:nth-child(7){grid-column:7/12;margin-top:clamp(30px,8vw,110px)}.uk-grid .photo:nth-child(8){grid-column:4/10}
+.uk-grid .photo .image-wrap{aspect-ratio:auto;overflow:hidden;border-radius:0;background:#222;clip-path:inset(0);transition:clip-path 1s var(--ease)}
+.uk-grid .photo .image-wrap:after{background:none}.uk-grid .photo .image-wrap img{display:block;width:100%;height:auto;object-fit:contain;animation:none;transform:none;transition:transform .65s var(--ease)}
+.uk-grid .photo.reveal.pending .image-wrap{clip-path:inset(0 0 100% 0)}.uk-grid .photo.reveal.visible .image-wrap img{animation:none;transform:none}
+.uk-grid .photo-label{background:transparent;padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.uk-grid .photo-copy small{color:var(--uk-accent)}
+@media(hover:hover) and (pointer:fine){.uk-grid .photo.reveal.visible:hover .image-wrap img{transform:scale(1.025)}.uk-grid .photo:hover .photo-arrow{background:var(--uk-accent);color:#151412}}
+@media(max-width:750px){.uk-intro{grid-template-columns:1fr;gap:12px}.uk-grid.photo-grid{display:block}.uk-grid .photo:nth-child(n){margin:0 0 42px}.uk-page .chapter-heading{font-size:clamp(44px,11vw,85px)}}
+@media(prefers-reduced-motion:reduce){.uk-grid .photo.reveal.pending .image-wrap{clip-path:none}}
+
 </style>
 </head>
 <body>
@@ -149,10 +176,6 @@ const photos={
  kauai:stock('photo-1531226208074-94fb5a1bb26c','Nā Pali Coast','J dG','dhsMqSP0o_s',1.5),
  oahu:stock('photo-1772143198365-f3eb466da06c','Diamond Head at dawn','Raelle Cameron','99ZmRjSnLgE',1.5),
  koko:stock('photo-1621024828756-8ca186f15daa','Koko Head','john ko','GuWOOf1HvH0',1.5),
- falls:stock('photo-1507389573906-debcce12b54e','Skógafoss','Ruslan Valeev','GrdSBw1dAGU',1.35),
- highlands:stock('photo-1767987501833-8c52105854f5','Volcanic landscapes','Danny Rienecker','pimabYFUoAI',1.5),
- tokyo:stock('photo-1547127822-9bc59da9018d','Tokyo streets','Kishor','FSJTTBlMdLw',1.5),
- shibuya:stock('photo-1772289767373-f518bdbd08d7','Shibuya at dusk','ayumi kubo','CdFRT5-_AXg',.8),
  nyc:stock('photo-1777010557816-d7c9ac1fad2e','Lower Manhattan','Val Vesa','7ASfBBM3cMg',1.6),
  sunset:stock('photo-1777107678155-54879269e983','New York at sunset','Val Vesa','_qKspjzqC3g',.78)
 };
@@ -365,17 +388,83 @@ const netherlandsPhotos=[
   }
 ];
 const canadaLocation={id:"canada",name:"Canada",region:"North America · Ontario & Québec",description:"Cities by the water. From the shores of Lake Ontario to the historic streets of Québec.",cover:canadaPhotos[0],albums:[{id:"toronto",name:"Toronto & Scarborough Bluffs",photos:canadaPhotos.slice(0,5)},{id:"niagara-falls",name:"Niagara Falls",photos:canadaPhotos.slice(5,6)},{id:"montreal",name:"Montréal",photos:canadaPhotos.slice(6,7)},{id:"quebec-city",name:"Québec City",photos:canadaPhotos.slice(7)}]};
+const ukPhotos=[
+  {
+    "src": "photos/united-kingdom/IMG_8407.JPG",
+    "title": "Westminster under changing skies",
+    "place": "Westminster, London",
+    "caption": "A red double-decker bus passes the Houses of Parliament beneath a dramatic sky.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8378.JPG",
+    "title": "A glimpse of Big Ben",
+    "place": "Westminster, London",
+    "caption": "Sunlight catches the clock tower at the end of the street.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8386.jpg",
+    "title": "Above Westminster",
+    "place": "Westminster, London",
+    "caption": "An airplane crosses the clouds above Elizabeth Tower.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8369.jpg",
+    "title": "Buckingham Palace",
+    "place": "Buckingham Palace, London",
+    "caption": "A front-facing view of the palace across its courtyard.",
+    "ratio": 1.3333333333333333,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8423.JPG",
+    "title": "Across the Thames",
+    "place": "Tower Bridge, London",
+    "caption": "The two towers of Tower Bridge rise above the river.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8326.JPG",
+    "title": "Outside the Palace Theatre",
+    "place": "West End, London",
+    "caption": "A red bus turns past the historic theatre at Cambridge Circus.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8349.JPG",
+    "title": "Along the West End",
+    "place": "West End, London",
+    "caption": "Bicycles line the pavement beside a golden modern façade.",
+    "ratio": 0.75,
+    "stock": false
+  },
+  {
+    "src": "photos/united-kingdom/IMG_8640.JPG",
+    "title": "Inside the Reading Room",
+    "place": "British Museum, London",
+    "caption": "Blue desks, gilded arches and bookshelves fill the circular reading room.",
+    "ratio": 0.5625,
+    "stock": false
+  }
+];
+const ukLocation={id:"united-kingdom",name:"United Kingdom",region:"Europe · London",description:"Historic landmarks, passing buses and everyday moments beneath London’s changing skies.",cover:ukPhotos[0],albums:[{id:"under-london-skies",name:"Under London Skies",description:"A photographic walk through London.",photos:ukPhotos}]};
 let locations=[
  {id:"switzerland",name:"Switzerland",region:"Europe · Alps",description:"Turquoise lakes, alpine villages and quiet moments beneath the mountains.",cover:swissPhotos[0],albums:[{id:"between-the-alps",name:"Between the Alps",description:"A photographic journey through Switzerland.",photos:swissPhotos}]},
  {id:"germany",name:"Germany",region:"Europe · Bavaria",description:"Fairytale castles, forested mountains and the enduring architecture of Bavaria.",cover:germanyPhotos[0],albums:[{id:"between-castles-and-cathedrals",name:"Between Castles and Cities",description:"From the foothills of the Alps to the historic heart of Munich.",photos:germanyPhotos}]},
  {id:"netherlands",name:"Netherlands",region:"Europe",description:"Canals, windmills and architecture across the Netherlands.",cover:netherlandsPhotos[0],albums:[{id:"between-wind-and-water",name:"Between Wind and Water",description:"From Amsterdam to the windmills of Zaanse Schans and the architecture of Rotterdam.",photos:netherlandsPhotos}]},
  canadaLocation,
+ ukLocation,
  {id:'hawaii',name:'Hawaiʻi',region:'United States · Pacific',description:'Volcanic coastlines, turquoise water and the quiet grandeur of the islands.',cover:photos.kauai,albums:[{id:'oahu',name:'Oʻahu',description:'From the coast to the crater.',photos:[photos.oahu,photos.koko]},{id:'kauai',name:'Kauaʻi',description:'The Garden Isle from above.',photos:[photos.kauai]}]},
- {id:'iceland',name:'Iceland',region:'Europe · North Atlantic',description:'A landscape shaped by water, fire and time.',cover:photos.falls,albums:[{id:'waterfalls',name:'Waterfalls',description:'The movement of water.',photos:[photos.falls]},{id:'highlands',name:'Volcanic landscapes',description:'Textures of a wild landscape.',photos:[photos.highlands]}]},
- {id:'japan',name:'Japan',region:'Asia · East Pacific',description:'Between quiet details and the rhythm of city life.',cover:photos.tokyo,albums:[{id:'streets',name:'Tokyo streets',description:'Everyday moments in the city.',photos:[photos.tokyo]},{id:'night',name:'After dark',description:'The city in a different light.',photos:[photos.shibuya]}]},
  {id:'new-york',name:'New York',region:'United States · East Coast',description:'An ever-changing skyline and the energy of the city.',cover:photos.nyc,albums:[{id:'architecture',name:'Cityscapes',description:'The architecture of Manhattan.',photos:[photos.nyc]},{id:'golden-hour',name:'Golden hour',description:'The last light over the skyline.',photos:[photos.sunset]}]}
 ];
-// Four curated flat-folder collections; other collections retain automatic nested-album discovery.
+// Five curated flat-folder collections; other collections retain automatic nested-album discovery.
 const fallbackLocations=locations.slice();
 const stockLocations=fallbackLocations.filter(l=>l.cover.stock);
 const titleCase=s=>s.replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
@@ -627,7 +716,7 @@ function buildLocations(entries){
  for(const e of entries){
   if(e.type!=='blob'||typeof e.path!=='string')continue;
   // Flat-folder collections are curated explicitly; ignore stale nested paths and duplicate filenames.
-  if(/^photos\/(germany|canada|netherlands|switzerland)\//i.test(e.path))continue;
+  if(/^photos\/(germany|canada|netherlands|switzerland|united-kingdom|iceland|japan)\//i.test(e.path))continue;
   const m=e.path.match(/^photos\/([^/]+)\/([^/]+)\/([^/]+\.(?:jpe?g|png|webp|avif|gif))$/i);
   if(!m||m.slice(1).some(x=>x.startsWith('.')))continue;
   const [,loc,album,file]=m;
@@ -644,13 +733,13 @@ function buildLocations(entries){
    images.sort((a,b)=>sortName(a.file,b.file));
    return {id,name:prior?.name||titleCase(name),description:prior?.description||'A collection of photographs.',photos:images};
   });
-  return {id:encodeURIComponent(loc),name:loc.toLowerCase()==='national-parks'?'American Wilderness':(meta?.name||titleCase(loc)),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:list[0].photos[0],albums:list};
+  return {id:encodeURIComponent(loc),name:loc.toLowerCase()==='national-parks'?'American Wilderness':(meta?.name||titleCase(loc)),region:meta?.region||'Photography collection',description:meta?.description||'A photographic journal, organized by place.',cover:loc.toLowerCase()==='france'?(list.flatMap(a=>a.photos).find(p=>p.title==='After the storm')||list[0].photos[0]):list[0].photos[0],albums:list};
  });
  // Preserve explicitly configured collections if a cached or incomplete tree omits them.
  const merged=[...originals];
- // These four collections use exact, curated paths and order regardless of cached tree contents.
+ // These five collections use exact, curated paths and order regardless of cached tree contents.
  for(const l of fallbackLocations){
-  if(['switzerland','germany','netherlands','canada'].includes(l.id)){merged.push(l);continue;}
+  if(['switzerland','germany','netherlands','canada','united-kingdom'].includes(l.id)){merged.push(l);continue;}
   const found=merged.find(o=>o.id===l.id);
   if(!found){merged.push(l);continue;}
   if(l.cover.stock)continue;
@@ -702,7 +791,7 @@ async function syncGalleries(){
 }
 function archiveNote(){return locations.some(l=>!l.cover.stock)?'Original photographs by Raymond Chen. Destinations marked Stock preview contain placeholder images.':'Portfolio in development. Current photographs are stock previews.';}
 function featureHTML(){
- const l=locations.find(l=>l.id==='switzerland'&&!l.cover.stock)||locations.find(l=>!l.cover.stock)||locations.find(l=>l.id==='iceland')||locations[0];
+ const l=locations.find(l=>l.id==='switzerland'&&!l.cover.stock)||locations.find(l=>!l.cover.stock)||locations[0];
  const a=l.albums[0];const title=a.name.split(' ');const first=title.length>1?title.shift():'';const rest=title.join(' ');
  return `<section class="feature">${img(a.photos[0],2200)}<div class="feature-content reveal"><span class="eyebrow">Featured collection / ${esc(l.name)}</span><h2>${first?esc(first)+'<br>':''}<em>${esc(rest)}.</em></h2><p>${esc(l.description)}</p><a class="editorial-link" href="#location/${l.id}/${a.id}">Explore the collection <span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></div><span class="feature-credit">${a.photos[0].stock?credits(a.photos[0]):'Photograph by Raymond Chen'}</span></section>`;
 }
@@ -726,7 +815,7 @@ function chapterHero(l,a){
 function chapterBand(l,a){return `<div class="chapter-band"><span>${esc(l.name)} / Photographic journal</span><span><strong>${String(a?a.photos.length:count(l)).padStart(2,'0')}</strong> Photographs</span></div>`}
 function chapterEnd(l){const next=locations[(locations.indexOf(l)+1)%locations.length];return `<div class="chapter-end"><a class="next-link" href="#collections"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All locations</a>${next&&next!==l?`<a class="chapter-next" href="#location/${next.id}">Next: ${esc(next.name)} <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>`:''}</div>`}
 function wireChapter(){app.querySelectorAll('[data-chapter-scroll]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.querySelector(b.getAttribute('href'))?.scrollIntoView({behavior:reduced?'instant':'smooth'});}));app.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>openPhoto(Number(b.dataset.photo))));}
-function franceSectionName(a){const id=decodeURIComponent(a.id);if(/versaill/i.test(id))return 'Versailles';if(/paris/i.test(id))return 'Paris';return a.name;}
+function franceSectionName(a){const id=decodeURIComponent(a.id);if(/versaill/i.test(id))return 'Versailles';if(/paris/i.test(id))return 'Paris';if(/reims/i.test(id))return 'Reims';return a.name;}
 function renderFrance(l,target){
  homeMode=false;nav.classList.add('inner','chapter-nav');
  const albums=[...l.albums].sort((a,b)=>{const rank=x=>franceSectionName(x)==='Paris'?0:franceSectionName(x)==='Versailles'?1:2;return rank(a)-rank(b);});
@@ -738,7 +827,7 @@ function renderFrance(l,target){
   const id='france-section-'+j;offset+=a.photos.length;
   return `<section class="france-section" id="${id}"><div class="france-section-head reveal"><div><span class="eyebrow">France / ${String(j+1).padStart(2,'0')}</span><h3>${esc(sectionName)}</h3></div><p>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'}</p></div><div class="photo-grid editorial-grid france-grid">${cards}</div></section>`;
  }).join('');
- app.innerHTML=`<article class="chapter-page">${chapterHero(l).replace('href="#chapter-albums"','href="#gallery"').replace('Explore the albums','Discover the photographs')}${chapterBand(l)}<section class="chapter-body" id="gallery"><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic journal</span><h2>France, in photographs.</h2></div><p>Explore each location in one continuous gallery. Select any photograph to view it in full.</p></div><nav class="france-jump" aria-label="France locations"><span class="france-jump-label">Explore by location</span>${albums.map((a,j)=>`<a href="#france-section-${j}" data-chapter-scroll>${esc(franceSectionName(a))} <small>${String(a.photos.length).padStart(2,'0')}</small></a>`).join('')}</nav>${sections}${chapterEnd(l)}</section></article>`;
+ app.innerHTML=`<article class="chapter-page">${chapterHero(l).replace('href="#chapter-albums"','href="#gallery"').replace('Explore the albums','Discover the photographs')}${chapterBand(l)}<section class="chapter-body france-body" id="gallery"><nav class="canada-rail france-rail" aria-label="France locations">${albums.map((a,j)=>`<a href="#france-section-${j}" data-chapter-scroll><b>${String(j+1).padStart(2,'0')}</b>${esc(franceSectionName(a))}</a>`).join('')}<span class="canada-rail-line" aria-hidden="true"></span></nav><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic journal</span><h2>France, in photographs.</h2></div><p>Explore each location in one continuous gallery. Select any photograph to view it in full.</p></div>${sections}${chapterEnd(l)}</section></article>`;
  wireChapter();
  if(target){const j=albums.findIndex(a=>a.id===target);if(j>=0)requestAnimationFrame(()=>document.getElementById('france-section-'+j)?.scrollIntoView({behavior:'instant'}));}
 }
@@ -756,12 +845,28 @@ function renderCanada(l,target){
 }
 function updateCanadaScroll(){const page=app.querySelector('.canada-page');if(!page)return;const sections=[...page.querySelectorAll('.canada-section')];const rail=page.querySelector('.canada-rail');if(!sections.length||!rail)return;const marker=Math.min(innerHeight*.4,220);let current=0;sections.forEach((el,i)=>{const rect=el.getBoundingClientRect();if(rect.top<=marker)current=i;if(!reduced&&!touchScreen.matches){const drift=Math.max(-14,Math.min(14,(marker-rect.top)*.035));el.querySelector('.canada-section-head')?.style.setProperty('--canada-drift',drift+'px')}});rail.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',String(i===current)));const first=sections[0].getBoundingClientRect().top,last=sections.at(-1).getBoundingClientRect().bottom;rail.style.setProperty('--canada-progress',String(Math.max(0,Math.min(1,(marker-first)/Math.max(1,last-first)))));}
 
-function renderLocation(l){if(l.id==='canada'){renderCanada(l);return;}if(l.id.toLowerCase()==='france'){renderFrance(l);return;}if(l.albums.length===1){renderAlbum(l,l.albums[0]);return;}homeMode=false;nav.classList.add('inner','chapter-nav');app.innerHTML=`<article class="chapter-page">${chapterHero(l)}${chapterBand(l)}<section class="chapter-body" id="chapter-albums"><div class="chapter-intro reveal"><div><span class="eyebrow">The collections</span><h2>Explore the albums.</h2></div><p>${esc(l.description)}</p></div><div class="album-grid">${l.albums.map(a=>`<a class="album-card reveal" href="#location/${l.id}/${a.id}"><div class="image-wrap">${img(a.photos[0])}<span class="image-overlay"><span>View album</span><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></span></div><div class="card-meta"><div><h3>${esc(a.name)}</h3><p>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'}</p></div><span class="arrow"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></a>`).join('')}</div>${chapterEnd(l)}</section></article>`;wireChapter();}
+function renderUK(l){
+ homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=l.albums[0].photos;
+ const cards=activePhotos.map((p,i)=>`<button class="photo reveal" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place)}</small><strong>${esc(p.title)}</strong><em>${esc(p.caption)}</em></div><span class="photo-arrow" aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></button>`).join('');
+ app.innerHTML=`<article class="chapter-page uk-page">${chapterHero(l,l.albums[0])}${chapterBand(l)}<section class="chapter-body" id="gallery"><div class="uk-intro reveal"><div><span class="eyebrow">London / Photographic journal</span><h2>Under London<br><em>Skies.</em></h2></div><p>Old streets, familiar landmarks and the everyday life of London, from Westminster to the Thames and the West End.</p></div><div class="photo-grid uk-grid">${cards}</div>${chapterEnd(l)}</section></article>`;
+ wireChapter();
+}
+function updateFranceScroll(){
+ const rail=app.querySelector('.france-rail');if(!rail)return;
+ const sections=[...app.querySelectorAll('.france-section')];if(!sections.length)return;
+ const marker=rail.getBoundingClientRect().bottom+35;let current=0;
+ sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=marker)current=i});
+ rail.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',String(i===current)));
+ const first=sections[0].getBoundingClientRect().top,last=sections.at(-1).getBoundingClientRect().bottom;
+ rail.style.setProperty('--canada-progress',String(Math.max(0,Math.min(1,(marker-first)/Math.max(1,last-first)))));
+}
+
+function renderLocation(l){if(l.id==='united-kingdom'){renderUK(l);return;}if(l.id==='canada'){renderCanada(l);return;}if(l.id.toLowerCase()==='france'){renderFrance(l);return;}if(l.albums.length===1){renderAlbum(l,l.albums[0]);return;}homeMode=false;nav.classList.add('inner','chapter-nav');app.innerHTML=`<article class="chapter-page">${chapterHero(l)}${chapterBand(l)}<section class="chapter-body" id="chapter-albums"><div class="chapter-intro reveal"><div><span class="eyebrow">The collections</span><h2>Explore the albums.</h2></div><p>${esc(l.description)}</p></div><div class="album-grid">${l.albums.map(a=>`<a class="album-card reveal" href="#location/${l.id}/${a.id}"><div class="image-wrap">${img(a.photos[0])}<span class="image-overlay"><span>View album</span><span><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></span></div><div class="card-meta"><div><h3>${esc(a.name)}</h3><p>${a.photos.length} ${a.photos.length===1?'photograph':'photographs'}</p></div><span class="arrow"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></a>`).join('')}</div>${chapterEnd(l)}</section></article>`;wireChapter();}
 function renderAlbum(l,a){homeMode=false;nav.classList.add('inner','chapter-nav');activePhotos=a.photos;app.innerHTML=`<article class="chapter-page">${chapterHero(l,a)}${chapterBand(l,a)}<section class="chapter-body" id="gallery"><div class="chapter-intro reveal"><div><span class="eyebrow">The photographic series / ${String(l.albums.indexOf(a)+1).padStart(2,'0')}</span><h2>${esc(a.name)}.</h2></div><p>${esc(a.description)}<br> Select a photograph to view it in full.</p></div><div class="photo-grid editorial-grid">${a.photos.map((p,i)=>`<button class="photo reveal" data-photo="${i}" aria-label="View ${esc(p.title)}"><div class="image-wrap">${img(p,1800)}</div><div class="photo-label"><div class="photo-copy"><small>${String(i+1).padStart(2,'0')} / ${esc(p.place||l.name)}${p.stock?' · Stock preview':''}</small><strong>${esc(p.title)}</strong>${p.caption?`<em>${esc(p.caption)}</em>`:''}</div><span class="photo-arrow" aria-hidden="true"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></div></button>`).join('')}</div>${a.photos.some(p=>p.stock)?'<p class="stock-note">Stock previews. Select a photograph to see its credit and source.</p>':''}${l.albums.length>1?`<div class="album-controls"><a class="next-link" href="#location/${l.id}"><svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> All ${esc(l.name)} albums</a></div>`:''}${chapterEnd(l)}</section></article>`;wireChapter();}
 function watch(){observer?.disconnect();if(reduced||!('IntersectionObserver'in window))return;observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px 0px 0px'});app.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--delay',((i%3)*65)+'ms');if(el.getBoundingClientRect().top>innerHeight*.85 && !el.classList.contains('visible'))el.classList.add('pending');observer.observe(el)});}
-function route(){closePhoto(false);let path=location.hash.slice(1)||'home',parts=path.split('/');if(parts[0]==='location'){let l=locations.find(x=>x.id===parts[1]);let a=l?.albums.find(x=>x.id===parts[2]);if(l){if(l.id==='canada')renderCanada(l,a?.id);else if(l.id.toLowerCase()==='france')renderFrance(l,a?.id);else if(a)renderAlbum(l,a);else renderLocation(l);window.scrollTo({top:0,behavior:'instant'});}else{renderHome();window.scrollTo({top:0,behavior:'instant'});}}else{if(!homeMode||!app.children.length)renderHome();requestAnimationFrame(()=>{document.getElementById(['home','collections','about'].includes(path)?path:'home')?.scrollIntoView({behavior:reduced?'instant':'smooth'});});}navlinks.classList.remove('open');menu.setAttribute('aria-expanded','false');document.title=parts[0]==='location'?(app.querySelector('h1')?.textContent||'Locations')+' — Raymond Chen':'Raymond Chen — Photography';updateNav();watch();updateScroll();}
+function route(){closePhoto(false);let path=location.hash.slice(1)||'home',parts=path.split('/');if(parts[0]==='location'){let l=locations.find(x=>x.id===parts[1]);let a=l?.albums.find(x=>x.id===parts[2]);if(l){if(l.id==='united-kingdom')renderUK(l);else if(l.id==='canada')renderCanada(l,a?.id);else if(l.id.toLowerCase()==='france')renderFrance(l,a?.id);else if(a)renderAlbum(l,a);else renderLocation(l);window.scrollTo({top:0,behavior:'instant'});}else{renderHome();window.scrollTo({top:0,behavior:'instant'});}}else{if(!homeMode||!app.children.length)renderHome();requestAnimationFrame(()=>{document.getElementById(['home','collections','about'].includes(path)?path:'home')?.scrollIntoView({behavior:reduced?'instant':'smooth'});});}navlinks.classList.remove('open');menu.setAttribute('aria-expanded','false');document.title=parts[0]==='location'?(app.querySelector('h1')?.textContent||'Locations')+' — Raymond Chen':'Raymond Chen — Photography';updateNav();watch();updateScroll();}
 function updateNav(){let current=homeMode?(document.getElementById('about')?.getBoundingClientRect().top<innerHeight*.45?'#about':document.getElementById('collections')?.getBoundingClientRect().top<innerHeight*.5?'#collections':'#home'):'#collections';navlinks.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')===current)));}
-function updateScroll(){updateNav();updateCanadaScroll();let y=scrollY,max=document.documentElement.scrollHeight-innerHeight;document.querySelector('#progress').style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';nav.classList.toggle('scrolled',y>30);let hero=document.querySelector('.hero-image');if(hero&&!reduced&&!touchScreen.matches)hero.style.setProperty('--parallax',Math.min(y*.24,innerHeight*.27)+'px');let ch=app.querySelector('.chapter-image');if(ch&&!reduced&&!touchScreen.matches)ch.style.setProperty('--chapter-shift',Math.min(y*.17,innerHeight*.18)+'px')}
+function updateScroll(){updateNav();updateCanadaScroll();updateFranceScroll();let y=scrollY,max=document.documentElement.scrollHeight-innerHeight;document.querySelector('#progress').style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';nav.classList.toggle('scrolled',y>30);let hero=document.querySelector('.hero-image');if(hero&&!reduced&&!touchScreen.matches)hero.style.setProperty('--parallax',Math.min(y*.24,innerHeight*.27)+'px');let ch=app.querySelector('.chapter-image');if(ch&&!reduced&&!touchScreen.matches)ch.style.setProperty('--chapter-shift',Math.min(y*.17,innerHeight*.18)+'px')}
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateScroll();ticking=false})}},{passive:true});addEventListener('resize',updateScroll);
 function showPhoto(){let p=activePhotos[activeIndex];if(!p)return;let im=document.querySelector('#largePhoto');im.classList.remove('photo-enter');if(!touchScreen.matches&&!reduced)void im.offsetWidth;delete im.dataset.retryKey;delete im.dataset.tried;im.classList.remove('image-error');im.src=imageUrl(p,3200);im.alt=p.title;if(!touchScreen.matches&&!reduced)im.classList.add('photo-enter');if(activePhotos.length>1){let preload=new Image();preload.src=imageUrl(activePhotos[(activeIndex+1)%activePhotos.length],3200);}document.querySelector('#photoCount').textContent=`${activeIndex+1} / ${activePhotos.length}`;document.querySelector('#photoCaption').innerHTML=`${p.place?`<span class="viewer-place">${esc(p.place)}</span>`:""}<strong>${esc(p.title)}</strong>${p.caption?`<span class="viewer-description">${esc(p.caption)}</span>`:""}<br>${credits(p)}<div class="viewer-hint">${activePhotos.length>1?'<svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg> <svg class="ui-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16 M14 6l6 6-6 6"/></svg> Navigate &nbsp; · &nbsp;':''} Esc to close</div>`;document.querySelector('#prev').hidden=activePhotos.length<2;document.querySelector('#next').hidden=activePhotos.length<2;}
 function openPhoto(i){lastFocus=document.activeElement;activeIndex=i;showPhoto();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.classList.add('viewer-open');document.body.style.overflow='hidden';document.querySelector('#close').focus({preventScroll:true})}
